@@ -712,9 +712,11 @@ body.auth-checking .cloud-auth .cloud-login{display:none!important}
     </section>
     <section class="login-form-panel">
       <h2>เข้าสู่ระบบ</h2>
-      <p class="login-subtitle">กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าสู่ระบบ</p>
+      <p class="login-subtitle">กรอกรหัส PIN 6 หลัก</p>
       <details id="cloud-setup" hidden><summary>Firebase</summary></details>
-      <form id="login-form" class="login-fields"><label for="login-user">ชื่อผู้ใช้</label><input id="login-user" name="username" autocomplete="username" required maxlength="7" autocapitalize="characters" spellcheck="false"><label for="login-password">รหัสผ่าน</label><input id="login-password" name="password" type="password" autocomplete="current-password" required><button type="submit" id="cloud-login" class="btn primary">เข้าสู่ระบบ</button></form>
+      <form id="login-form" class="login-fields pin-form" autocomplete="off">
+        <div class="pin-glass"><label for="login-pin" class="pin-sr">รหัส PIN 6 หลัก</label><div class="pin-entry"><input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required aria-label="รหัส PIN 6 หลัก" aria-describedby="pin-progress"><div class="pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div id="pin-progress" class="pin-sr" aria-live="polite">กรอกแล้ว 0 จาก 6 หลัก</div><div class="pin-keypad" role="group" aria-label="แป้นตัวเลข"><button type="button" class="pin-key" data-pin-key="1">1</button><button type="button" class="pin-key" data-pin-key="2">2</button><button type="button" class="pin-key" data-pin-key="3">3</button><button type="button" class="pin-key" data-pin-key="4">4</button><button type="button" class="pin-key" data-pin-key="5">5</button><button type="button" class="pin-key" data-pin-key="6">6</button><button type="button" class="pin-key" data-pin-key="7">7</button><button type="button" class="pin-key" data-pin-key="8">8</button><button type="button" class="pin-key" data-pin-key="9">9</button><button type="button" class="pin-key pin-aux" data-pin-key="clear" aria-label="ล้างรหัส PIN">ล้าง</button><button type="button" class="pin-key" data-pin-key="0">0</button><button type="button" class="pin-key pin-aux" data-pin-key="back" aria-label="ลบตัวเลขล่าสุด"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7-7z"/><path d="m12 9 6 6m0-6-6 6"/></svg></button></div><button type="submit" id="cloud-login" class="btn primary" disabled>เข้าสู่ระบบ</button></div>
+      </form>
       <p id="cloud-auth-status" role="status" aria-live="polite"></p>
     </section>
   </div>
@@ -737,7 +739,7 @@ body.auth-checking .cloud-auth .cloud-login{display:none!important}
 
 </tfoot></table></div><div class="transfer-notice" id="duplicate-notice" role="alert" aria-live="polite"></div></section>
 <div class="below">● ทุกบัญชีที่ได้รับอนุญาตใช้ฐานข้อมูลกลางเดียวกัน • บันทึกแล้วเครื่องอื่นจะเห็นโดยอัตโนมัติ • หากแก้ตารางเดียวกันพร้อมกัน ข้อมูลที่บันทึกทีหลังอาจทับการแก้ไขก่อนหน้า • วัน/เวลาที่ล็อกยังต้องปลดล็อกก่อนแก้ไข</div>
-</div><aside class="sidebar"><div class="sidebar-head"><div class="eyebrow period-heading"><span>เลือกช่วงเวลา</span><span class="connection-inline" role="status" aria-live="polite"><span id="connection-state" data-state="waiting">กำลังเชื่อมต่อ…</span><span class="connection-separator" aria-hidden="true">·</span><span id="online-inline">ออนไลน์ —</span></span></div><h2>เลือกเดือนและวันที่</h2><label for="year">ปี พ.ศ.</label><div class="year-controls"><button id="prev-year">‹</button><input id="year" type="number" min="2400" max="2900"><button id="next-year">›</button></div></div><nav class="month-list" id="months"></nav><p class="holiday-caveat" id="holiday-caveat" style="padding:0 15px 10px;margin:0;font-size:11px;color:#5b6772;line-height:1.6">ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ • ทุกวันบันทึกข้อมูลได้</p><div class="annual-summary"><strong>สรุปยอดทั้งปี</strong><small>เงินสด</small><strong id="annual-cash">0.00</strong><small>นำฝาก/โอน</small><strong id="annual-transfer">0.00</strong><small>รวม</small><strong id="annual-total">0.00</strong><button class="btn" id="export-year">⇩ ส่งออก CSV ทั้งปี</button></div></aside><div id="right-widgets" aria-label="แผงด้านขวา"><aside id="online-users" aria-label="สถานะผู้ใช้งาน" hidden><div class="ou-panel"><div class="ou-current"><span id="ou-current-dot" class="ou-dot"></span><div class="ou-detail"><small>ผู้ใช้ปัจจุบัน</small><strong id="ou-name">—</strong><span id="ou-current-state" class="ou-state">รอตรวจสอบ</span></div></div><div class="ou-header"><div class="ou-heading">ผู้ใช้งานออนไลน์</div><div id="ou-count">—</div></div><div id="ou-list"></div><div id="ou-connection" role="status">กำลังเชื่อมต่อ Realtime…</div></div></aside>
+</div><aside class="sidebar"><div class="sidebar-head"><div class="eyebrow period-heading"><span>เลือกช่วงเวลา</span><span class="connection-inline" role="status" aria-live="polite"><span id="connection-state" data-state="waiting">กำลังเชื่อมต่อ…</span><span class="connection-separator" aria-hidden="true">·</span><span id="online-inline">ออนไลน์ —</span></span></div><h2>เลือกเดือนและวันที่</h2><label for="year">ปี พ.ศ.</label><div class="year-controls"><button id="prev-year">‹</button><input id="year" type="number" min="2400" max="2900"><button id="next-year">›</button></div></div><nav class="month-list" id="months"></nav><p class="holiday-caveat" id="holiday-caveat" style="padding:0 15px 10px;margin:0;font-size:11px;color:#5b6772;line-height:1.6">ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ • ทุกวันบันทึกข้อมูลได้</p><div class="annual-summary"><strong>สรุปยอดทั้งปี</strong><small>เงินสด</small><strong id="annual-cash">0.00</strong><small>นำฝาก/โอน</small><strong id="annual-transfer">0.00</strong><small>รวม</small><strong id="annual-total">0.00</strong><button class="btn" id="export-year">⇩ ส่งออก CSV ทั้งปี</button></div></aside><div id="right-widgets" aria-label="แผงด้านขวา"><aside id="online-users" aria-label="สถานะผู้ใช้งาน" hidden><div class="ou-panel"><div class="ou-current"><span id="ou-current-dot" class="ou-dot"></span><div class="ou-detail"><small>อุปกรณ์ปัจจุบัน</small><strong id="ou-name">—</strong><span id="ou-current-state" class="ou-state">รอตรวจสอบ</span></div></div><div class="ou-header"><div class="ou-heading">อุปกรณ์ออนไลน์</div><div id="ou-count">—</div></div><div id="ou-list"></div><div id="ou-connection" role="status">กำลังเชื่อมต่อ Realtime…</div></div></aside>
 <details id="book-transfer-summary" class="book-summary" open>
   <summary class="book-summary-head"><span>สรุปยอดใบเสร็จหักเงินโอนตามเล่ม</span><span aria-hidden="true" class="book-chevron">⌄</span></summary>
   <div class="book-summary-content">
@@ -925,11 +927,11 @@ body.cloud-ready .cloud-auth{display:none!important}.cloud-toolbar{display:flex;
 <script>
 const firebaseConfig={"apiKey":"AIzaSyC6TRRm5nsWTmPtla2lrtJ0gprYtKNBUT8","authDomain":"nktcph-cashier-7a9d6.firebaseapp.com","databaseURL":"https://nktcph-cashier-7a9d6-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"nktcph-cashier-7a9d6","storageBucket":"nktcph-cashier-7a9d6.firebasestorage.app","messagingSenderId":"692298460691","appId":"1:692298460691:web:8ef95240a1d0654e0699e6","measurementId":"G-2TKX2TTKKJ"};
 const CLOUD_URL=firebaseConfig.databaseURL, CLOUD_PUBLISHABLE_KEY=firebaseConfig.apiKey;
-const LOGIN_NAMES=Array.from({length:6},(_,i)=>'USER00'+(i+1));
-const DISPLAY_NAMES={USER001:'ณรงค์ศักดิ์',USER002:'ณัฐนันท์',USER003:'เกวลิน',USER004:'ตุลยากร',USER005:'USER005',USER006:'USER006'};
-const displayName=name=>DISPLAY_NAMES[name]||name;
-const LOGIN_DOMAIN='login.example.invalid';
-function loginName(u){const email=(u?.email||'').toLowerCase();if(u?.isAnonymous||!email.endsWith('@'+LOGIN_DOMAIN))return null;const name=email.split('@')[0].toUpperCase();return LOGIN_NAMES.includes(name)?name:null;}
+// Shared PIN account; the secret is the Firebase Auth password, never embedded here.
+const PIN_EMAIL='pin@login.example.invalid';
+const PIN_LABEL='ผู้ใช้งาน';
+const displayName=name=>name||PIN_LABEL;
+function loginName(u){return !u?.isAnonymous&&(u?.email||'').toLowerCase()===PIN_EMAIL?PIN_LABEL:null;}
 let cloudClient=null, fbDb=null, fbAuth=null;
 try{
  firebase.initializeApp(firebaseConfig);fbDb=firebase.database();fbAuth=firebase.auth();
@@ -1129,7 +1131,7 @@ window.cloudClearSharedDay=async(day,emptyMain,emptyTransfers)=>{
   if(!saved)throw new Error('ข้อมูลเปลี่ยนระหว่างล้าง หรือไม่มีสิทธิ์ UPDATE');
   cloudBaseline.set(day,cloudCopy(cloudParts(saved)));cloudApplyingRemote=true;
   try{window.cloudApplySelectedDay(day,saved.main_data,saved.transfer_data)}finally{cloudApplyingRemote=false;}
-  cloudStatus('✓ ล้างข้อมูลบน Firebase สำเร็จ · ทุก USER จะได้รับข้อมูลใหม่');return true;
+  cloudStatus('✓ ล้างข้อมูลบน Firebase สำเร็จ · ทุกเครื่อง จะได้รับข้อมูลใหม่');return true;
  }finally{if(panel)panel.inert=!!wasInert;cloudClearing=false;cloudScheduleRemoteRefresh()}
 };
 async function cloudLoadSelectedDay(day){
@@ -1192,33 +1194,18 @@ async function performLogout(automatic){
  }
 }
 
-// Single active browser session per account (cooperative client enforcement).
-const singleKey='nktcph.active.session.v1';
-let singleRef=null,singleToken=null,singleHandler=null,singleRevoked=false;
-async function singleKick(){
- if(singleRevoked)return;singleRevoked=true;cloudReady=false;idleUid=null;clearTimeout(cloudTimer);cloudTimer=null;
- if(singleRef&&singleHandler)singleRef.off('value',singleHandler);
- clearInterval(cloudLiveTimer);cloudLiveChannel?.close();
- document.body.classList.remove('cloud-ready','auth-checking');document.body.classList.add('auth-login');
- document.getElementById('idle-warning').hidden=true;
- // Keep any pending edits in a downloadable local recovery file, never flush from the revoked session.
- if(cloudPending.size){const a=document.createElement('a');a.textContent='ดาวน์โหลดข้อมูลที่ยังไม่บันทึก';a.className='btn';a.href=URL.createObjectURL(new Blob([JSON.stringify([...cloudPending],null,2)],{type:'application/json'}));a.download='pending-recovery.json';document.getElementById('cloud-auth-status').after(a);}
- cloudPending.clear();
- await Promise.allSettled([window.remittancePresenceStop?.(),window.remittanceOnlineStop?.()]);
- await fbAuth.signOut().catch(()=>{});cloudUser=null;
- try{sessionStorage.removeItem(singleKey);sessionStorage.removeItem(idleKey)}catch(e){}
- cloudAuthStatus('บัญชีนี้เข้าสู่ระบบจากอุปกรณ์อื่นแล้ว กรุณาเข้าสู่ระบบใหม่');
+// A shared PIN supports independent Firebase SESSION persistence per browser tab.
+// Authorization still comes from Firebase Auth and the existing allowed_users rules.
+let singleRevoked=false;
+async function singleStart(){singleRevoked=false;await singleCheck();}
+async function singleCheck(){
+ const u=fbAuth?.currentUser;
+ if(!u||!cloudUser||u.uid!==cloudUser.id||!loginName(u))throw new Error('Session หมดอายุ กรุณาเข้าสู่ระบบใหม่');
+ if(!(await fbDb.ref('allowed_users/'+u.uid).get()).val())throw new Error('บัญชีนี้ยังไม่ได้รับอนุญาต');
 }
-async function singleStart(claim){
- singleRevoked=false;singleRef=fbDb.ref('active_sessions/'+cloudUser.id);
- if(claim){singleToken=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;await singleRef.set(singleToken);sessionStorage.setItem(singleKey,singleToken);}
- else{singleToken=sessionStorage.getItem(singleKey);if(!singleToken|| (await singleRef.get()).val()!==singleToken){await fbAuth.signOut();throw new Error('กรุณาเข้าสู่ระบบใหม่');}}
- singleHandler=snap=>{if(snap.val()!==singleToken)void singleKick()};singleRef.on('value',singleHandler,()=>void singleKick());
-}
-async function singleCheck(){if(singleRevoked||!singleRef||!singleToken)throw new Error('Session หมดอายุ');if((await singleRef.get()).val()!==singleToken){void singleKick();throw new Error('บัญชีถูกเปิดจากอุปกรณ์อื่น');}}
-async function singleRelease(){if(!singleRef||!singleToken)return;if(singleHandler)singleRef.off('value',singleHandler);await singleRef.transaction(v=>v===singleToken?null:undefined);sessionStorage.removeItem(singleKey);}
+async function singleRelease(){} // Signing out affects this browser session, not other devices.
 
-// Firebase password authentication with internal username aliases.
+// Authenticate the shared PIN account and load the existing shared data.
 async function cloudStart(claim=false){
  cloudUser=(await cloudClient.auth.getUser()).data.user;
  if(!cloudUser)return;
@@ -1237,14 +1224,32 @@ async function cloudStart(claim=false){
 document.addEventListener('DOMContentLoaded',async()=>{
  document.getElementById('cloud-setup').hidden=true;
  const form=document.getElementById('login-form'), loginButton=document.getElementById('cloud-login');
+ const pin=document.getElementById('login-pin'), dots=[...form.querySelectorAll('.pin-dots span')], keys=[...form.querySelectorAll('[data-pin-key]')];
+ let pinBusy=false;
+ function paintPin(){dots.forEach((dot,i)=>dot.classList.toggle('filled',i<pin.value.length));document.getElementById('pin-progress').textContent='กรอกแล้ว '+pin.value.length+' จาก 6 หลัก';loginButton.disabled=pinBusy||pin.value.length!==6;}
+ function updatePin(value){if(pinBusy)return;pin.value=String(value).replace(/[^0-9]/g,'').slice(0,6);cloudAuthStatus('');form.classList.remove('pin-error');paintPin();if(pin.value.length===6)form.requestSubmit();}
+ pin.addEventListener('input',()=>updatePin(pin.value));
+ for(const key of keys)key.addEventListener('click',()=>{const v=key.dataset.pinKey;updatePin(v==='clear'?'':v==='back'?pin.value.slice(0,-1):pin.value+v);});
  form.addEventListener('submit',async e=>{
-  e.preventDefault();const name=document.getElementById('login-user').value.trim().toUpperCase(),pw=document.getElementById('login-password');
-  if(!LOGIN_NAMES.includes(name)){cloudAuthStatus('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');return}
-  loginButton.disabled=true;cloudAuthStatus('');
-  try{await fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION);await fbAuth.signInWithEmailAndPassword(name.toLowerCase()+'@'+LOGIN_DOMAIN,pw.value);pw.value='';try{sessionStorage.removeItem(idleKey)}catch(e){}if(singleRevoked){cloudUser=(await cloudClient.auth.getUser()).data.user;await singleStart(true);location.reload();return;}await cloudStart(true);}
-  catch(err){console.error('Login failed',err.code||err.message);if(!cloudReady&&fbAuth.currentUser)await fbAuth.signOut().catch(()=>{});cloudUser=null;cloudAuthStatus(err.code?.startsWith('auth/')&&err.code!=='auth/network-request-failed'?'เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบชื่อผู้ใช้ รหัสผ่าน และการตั้งค่าบัญชี':'เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อและสิทธิ์ Firebase');}
-  finally{loginButton.disabled=false;}
+  e.preventDefault();if(pinBusy||!/^\d{6}$/.test(pin.value))return;
+  pinBusy=true;pin.readOnly=true;keys.forEach(key=>key.disabled=true);paintPin();loginButton.textContent='กำลังตรวจสอบ…';cloudAuthStatus('');
+  try{
+   if(!fbAuth||!cloudClient)throw new Error('Firebase SDK unavailable');
+   await fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+   await fbAuth.signInWithEmailAndPassword(PIN_EMAIL,pin.value);
+   pin.value='';try{sessionStorage.removeItem(idleKey)}catch(e){}await cloudStart(true);
+   if(!cloudReady)throw new Error('ยังโหลดข้อมูลกลางไม่สำเร็จ');
+  }catch(err){
+   console.error('PIN login failed',err.code||err.message);
+   if(!cloudReady&&fbAuth?.currentUser)await fbAuth.signOut().catch(()=>{});
+   if(!cloudReady)cloudUser=null;
+   pin.value='';form.classList.add('pin-error');
+   cloudAuthStatus(err.code==='auth/too-many-requests'?'ลองหลายครั้งเกินไป กรุณาลองใหม่ภายหลัง':err.code?.startsWith('auth/')&&err.code!=='auth/network-request-failed'?'รหัส PIN ไม่ถูกต้อง หรือบัญชียังไม่ได้เปิดใช้งาน':'เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อและสิทธิ์ Firebase');
+  }finally{pinBusy=false;pin.readOnly=false;keys.forEach(key=>key.disabled=false);loginButton.textContent='เข้าสู่ระบบ';paintPin();}
  });
+ paintPin();
+ // Desktop keyboard works without opening the mobile soft keyboard on keypad taps.
+ document.addEventListener('keydown',e=>{if(!document.body.classList.contains('auth-login')||pinBusy||e.target===pin||e.ctrlKey||e.altKey||e.metaKey)return;if(/^\d$/.test(e.key)){e.preventDefault();updatePin(pin.value+e.key)}else if(e.key==='Backspace'){e.preventDefault();updatePin(pin.value.slice(0,-1))}});
  document.getElementById('cloud-logout').onclick=()=>{document.getElementById('logout-overlay').hidden=false;};
  document.getElementById('logout-cancel').onclick=()=>{document.getElementById('logout-overlay').hidden=true;};
  document.getElementById('logout-confirm').onclick=()=>performLogout(false);
@@ -1507,7 +1512,7 @@ $('reset').onclick=()=>{
  const count=(transferData?.rows||[]).filter(transferHasContent).length;
  ask('ยืนยันล้างข้อมูลส่วนกลางของวันที่เลือก?',
   'ล้างข้อมูลทั้งสองตารางของวันที่ '+$('date-thai').textContent+
-  ' (รายละเอียดเงินโอน '+count+' รายการ) • กระทบทุก USER • วันอื่นไม่ถูกล้าง • ไม่สามารถย้อนกลับได้',async()=>{
+  ' (รายละเอียดเงินโอน '+count+' รายการ) • กระทบทุกเครื่อง • วันอื่นไม่ถูกล้าง • ไม่สามารถย้อนกลับได้',async()=>{
    if(lock()||selected!==targetDay)return;
    const resetButton=$('reset');
    resetButton.disabled=true;
@@ -1516,7 +1521,7 @@ $('reset').onclick=()=>{
    try {
     if (typeof window.cloudClearSharedDay!=='function') throw new Error('ไม่พบระบบล้างข้อมูลกลาง กรุณาโหลดหน้าเว็บใหม่');
     await window.cloudClearSharedDay(targetDay,blank(),freshTransfer());
-    $('duplicate-notice').textContent='✓ ล้างข้อมูลวันที่ '+thaiDate(targetDay)+' จาก Firebase แล้ว ทุก USER จะเห็นข้อมูลว่าง';
+    $('duplicate-notice').textContent='✓ ล้างข้อมูลวันที่ '+thaiDate(targetDay)+' จาก Firebase แล้ว ทุกเครื่อง จะเห็นข้อมูลว่าง';
    } catch(err) {
     $('duplicate-notice').textContent='⚠ ล้างข้อมูลไม่สำเร็จ: '+(err?.message||String(err));
     alert('ไม่สามารถยืนยันการล้างข้อมูลกลางได้: '+(err?.message||String(err))+'\nกรุณาตรวจรายการบน Firebase ก่อนลองอีกครั้ง');
@@ -1940,11 +1945,11 @@ window.addEventListener('beforeprint',preparePrint);
   if(!running||!cloudReady){status.textContent='';return}
   const now=Date.now(), names=new Set(), cells=new Map();
   for(const p of lastState){
-   if(!p || p.session_id===sessionId||p.user_id===cloudUser?.id||p.day!==getDay())continue;
+   if(!p || p.session_id===sessionId||p.day!==getDay())continue;
    if(p.expires_at && Date.parse(p.expires_at)<now)continue;
    if(!['rows','transfer-rows'].includes(p.section))continue;
    if(!/^[a-zA-Z0-9_-]+$/.test(String(p.field||'')))continue;
-   const name=String(displayName(p.username||'USER')).slice(0,32);names.add(name);
+   const name=String(displayName(p.username||'ผู้ใช้งาน')).slice(0,32);names.add(name);
    const key=JSON.stringify([p.section,p.row_id,p.field]);cells.set(key,name);
   }
   for(const [key,name] of cells){
@@ -2135,16 +2140,15 @@ window.addEventListener('beforeprint',preparePrint);
 /* Independent session roster: no ledger or database writes. */
 (()=>{
  const $=id=>document.getElementById(id), panel=$('online-users');
- const known=LOGIN_NAMES;
- const labelFor=name=>displayName(name);
+ const labelFor=(name,index)=>name===key?'เครื่องนี้':'เครื่องออนไลน์ ' +(index+1);
  const key=globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random();
  let channel=null, identity=null, connected=false, synced=false, active=new Set(), retry=0;
- const nameOf=u=>String(u?.label||'').toUpperCase().slice(0,64);
+ const nameOf=()=>key;
  function paint(){
   const me=nameOf(identity);
-  const names=connected&&synced?known.filter(name=>active.has(name)):[];
+  const names=connected&&synced?[...active].sort((a,b)=>a===key?-1:b===key?1:a.localeCompare(b)):[];
   const ready=connected&&synced, selfOn=ready&&active.has(me);
-  $('ou-name').textContent=labelFor(me||'—',selfOn).replace(' (','\n(');
+  $('ou-name').textContent=identity?'เครื่องนี้':'—';
   $('ou-current-dot').classList.toggle('on',selfOn);
   $('ou-current-state').classList.toggle('on',selfOn);
   $('ou-current-state').textContent=ready?(selfOn?'ออนไลน์':'ออฟไลน์'):'รอตรวจสอบ';
@@ -2152,10 +2156,10 @@ window.addEventListener('beforeprint',preparePrint);
   $('online-inline').textContent=ready?'ออนไลน์ '+active.size:'ออนไลน์ —';
   $('ou-connection').hidden=ready;
   $('ou-connection').textContent='กำลังเชื่อมต่อ / ตรวจสอบสถานะ';
-  $('ou-list').replaceChildren(...names.map(name=>{
+  $('ou-list').replaceChildren(...names.map((name,index)=>{
    const row=document.createElement('div'),dot=document.createElement('span'),detail=document.createElement('div'),label=document.createElement('span'),state=document.createElement('span');
    const on=ready&&active.has(name);row.className='ou-row'+(name===me?' self':'')+(on?' on':'');
-   dot.className='ou-dot';detail.className='ou-detail';label.className='ou-label';label.textContent=labelFor(name,on);state.className='ou-state';state.textContent=ready?(on?'ออนไลน์':'ออฟไลน์'):'รอตรวจสอบ';detail.append(label,state);row.append(dot,detail);return row;
+   dot.className='ou-dot';detail.className='ou-detail';label.className='ou-label';label.textContent=labelFor(name,index);state.className='ou-state';state.textContent=ready?(on?'ออนไลน์':'ออฟไลน์'):'รอตรวจสอบ';detail.append(label,state);row.append(dot,detail);return row;
   }));
  }
  async function stop(){const old=channel;channel=null;identity=null;connected=false;synced=false;active.clear();panel.hidden=true;if(old){try{await cloudClient.removeChannel(old)}catch(e){console.warn('Online roster disconnect',e)}}}
@@ -2164,10 +2168,10 @@ window.addEventListener('beforeprint',preparePrint);
   if(channel&&identity?.id===cloudUser.id)return;
   if(channel)void stop();identity=cloudUser;panel.hidden=false;connected=false;synced=false;active.clear();paint();
   const c=presenceChannel('remittance_online',key);channel=c;
-  function sync(){if(channel!==c)return;const names=new Set();for(const entries of Object.values(c.presenceState()||{})){for(const p of entries){if(typeof p.username==='string'&&p.username.trim()){const name=p.username.slice(0,64).toUpperCase();if(known.includes(name))names.add(name)}}}active=names;synced=true;paint()}
+  function sync(){if(channel!==c)return;const names=new Set();for(const entries of Object.values(c.presenceState()||{})){for(const p of entries){if(typeof p.username==='string'&&p.username.trim()){const name=String(p.session_id||p.username).slice(0,100);names.add(name)}}}active=names;synced=true;paint()}
   c.on('presence',{event:'sync'},sync).subscribe(async status=>{
    if(channel!==c)return;connected=status==='SUBSCRIBED';synced=false;active.clear();paint();
-   if(connected){try{const result=await c.track({username:nameOf(identity)});if(channel!==c)return;if(result!=='ok'){connected=false;synced=false;paint();retry=Date.now()+10000;void stop()}}catch(e){if(channel===c){retry=Date.now()+10000;void stop()}}}
+   if(connected){try{const result=await c.track({username:PIN_LABEL,session_id:key});if(channel!==c)return;if(result!=='ok'){connected=false;synced=false;paint();retry=Date.now()+10000;void stop()}}catch(e){if(channel===c){retry=Date.now()+10000;void stop()}}}
   });
  }
  window.remittanceOnlineStop=stop;
@@ -2507,3 +2511,27 @@ $('print').onclick=()=>{ps.showModal();refreshPrintPreview()};$('ps-toggle-setti
 #cc-panels .cc-panel:nth-child(2) .cc-table th:nth-child(2){background:#ded0f5}
 #cc-panels .cc-panel:nth-child(3) .cc-table th:nth-child(2){background:#c3e9d9}
 </style><style id="cc-individual-clear-style">#cc-panels .cc-clear-one{align-self:center;margin:3px 0 0;padding:7px 20px;min-width:120px;border:1px solid #e2a6ad;background:#fff3f3d9;color:#a62e42;box-shadow:0 2px 8px #a62e4212,inset 0 1px 2px white;border-radius:20px}#cc-panels .cc-clear-one:hover{background:#ffe0e4;border-color:#c66572}#cc-panels .cc-clear-one:focus-visible{outline:2px solid #a62e42;outline-offset:2px}</style><style id="cc-title-free">#cash-count-dialog>header{height:0;margin:0;position:static}#cash-count-dialog>header button{top:5px;right:5px;z-index:2;width:30px;height:30px;line-height:1}#cash-count-dialog{scrollbar-width:none}#cash-count-dialog::-webkit-scrollbar{display:none}</style><style>.cc-table input.cc-remote{background:#dbeafe!important;border-color:#3b82f6!important;color:#174ea6!important;cursor:not-allowed}.cc-lock-note{display:block;font-size:10px;color:#174ea6;line-height:1.2;overflow-wrap:anywhere}.cc-lock-note:empty{display:none}</style><style>@media screen{#print-settings.print-preview-dialog{width:98vw!important;max-width:98vw!important;height:96dvh;max-height:96dvh}#print-settings .pp-canvas{background:#d8dde3;padding:18px;overflow:auto}#print-settings #print-preview{justify-content:safe center;min-width:max-content;padding:0 0 15px}#print-settings .pp-toolbar{flex-shrink:0}}</style></body></html>
+
+<style id="liquid-glass-pin">
+/* Keep original background, illustration, outer shell, and all ledger styling. */
+.cloud-login .pin-glass{width:100%;max-width:310px;margin:auto;box-sizing:border-box;padding:18px 18px 15px;border-radius:28px;border:1px solid rgba(255,255,255,.94);background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(213,225,248,.32) 52%,rgba(255,255,255,.58));box-shadow:0 15px 38px rgba(67,89,145,.16),inset 0 1px 2px #fff,inset 0 -1px 1px #fff9;backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);}
+.pin-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap!important;border:0!important}
+.cloud-login .pin-entry{position:relative;height:54px;isolation:isolate;margin-bottom:14px;border-radius:18px;background:rgba(255,255,255,.50);border:1px solid #fff;box-shadow:inset 0 2px 5px #465d8612,0 3px 9px #586d9710;}
+.cloud-login #login-form #login-pin{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:18px;background:transparent;color:transparent;caret-color:transparent;box-shadow:none;font-size:16px;z-index:2;cursor:text;}
+.cloud-login .pin-entry:focus-within{outline:2px solid #7186bf;outline-offset:2px}
+.cloud-login .pin-dots{position:absolute;inset:0;display:flex;gap:14px;align-items:center;justify-content:center;pointer-events:none;}
+.cloud-login .pin-dots span{width:12px;height:12px;border-radius:50%;border:1.5px solid #7d90b6;background:#eef3ff99;box-shadow:inset 0 1px 2px #fff;transition:background .16s,transform .16s;}
+.cloud-login .pin-dots span.filled{background:#405b92;border-color:#405b92;transform:scale(1.12);box-shadow:0 2px 5px #435c8a44;}
+.cloud-login .pin-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.cloud-login .pin-key{appearance:none;display:grid;place-items:center;min-width:0;height:54px;padding:0;border:1px solid #fff;border-radius:19px;background:radial-gradient(ellipse at 30% 0%,#fff9,transparent 65%),linear-gradient(145deg,#ffffff9c,#dce6f68c);color:#263e69;font:600 23px/1 system-ui,sans-serif;box-shadow:0 5px 11px #4a609c20,inset 0 1px 2px #fff,inset 0 -1px 2px #fff9;cursor:pointer;touch-action:manipulation;transition:transform .14s,background .14s,box-shadow .14s;}
+.cloud-login .pin-key:hover:not(:disabled){background:linear-gradient(145deg,#fff,#e3ecfc);box-shadow:0 6px 14px #4a609c30,inset 0 1px 2px #fff;}
+.cloud-login .pin-key:active:not(:disabled){transform:scale(.93);box-shadow:inset 0 2px 6px #4a609c25;}
+.cloud-login .pin-key:focus-visible{outline:2px solid #6a83c1;outline-offset:2px;}
+.cloud-login .pin-key.pin-aux{font-size:13px;color:#4d6086;}
+.cloud-login .pin-key:disabled{opacity:.55;cursor:wait;}
+.cloud-login #cloud-login:disabled{opacity:.52;cursor:default;transform:none;}
+.cloud-login .pin-error .pin-entry{animation:pin-shake .25s ease-in-out;border-color:#c76a75;}
+@keyframes pin-shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@media(max-width:760px){.cloud-login .pin-glass{padding:12px 15px;border-radius:24px;max-width:280px}.cloud-login .pin-entry{height:45px;margin-bottom:9px}.cloud-login .pin-key{height:43px;border-radius:16px;font-size:21px}.cloud-login .pin-keypad{gap:7px}.cloud-login #cloud-login{height:42px;margin-top:10px}.cloud-login .login-subtitle{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.cloud-login .pin-key,.cloud-login .pin-dots span,.cloud-login .pin-error .pin-entry{animation:none;transition:none}}
+</style>
