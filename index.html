@@ -695,7 +695,7 @@ body.auth-checking .cloud-auth .cloud-login{display:none!important}
 
 </tfoot></table></div><div class="transfer-notice" id="duplicate-notice" role="alert" aria-live="polite"></div></section>
 <div class="below">● ทุกบัญชีที่ได้รับอนุญาตใช้ฐานข้อมูลกลางเดียวกัน • บันทึกแล้วเครื่องอื่นจะเห็นโดยอัตโนมัติ • หากแก้ตารางเดียวกันพร้อมกัน ข้อมูลที่บันทึกทีหลังอาจทับการแก้ไขก่อนหน้า • วัน/เวลาที่ล็อกยังต้องปลดล็อกก่อนแก้ไข</div>
-</div><aside class="sidebar"><div class="sidebar-head"><div class="eyebrow period-heading"><span>เลือกช่วงเวลา</span><span class="connection-inline" role="status" aria-live="polite"><span id="connection-state" data-state="waiting">กำลังเชื่อมต่อ…</span><span class="connection-separator" aria-hidden="true">·</span><span id="online-inline">ออนไลน์ —</span></span></div><h2>เลือกเดือนและวันที่</h2><label for="year">ปี พ.ศ.</label><div class="year-controls"><button id="prev-year">‹</button><input id="year" type="number" min="2400" max="2900"><button id="next-year">›</button></div></div><nav class="month-list" id="months"></nav><p class="holiday-caveat" id="holiday-caveat" style="padding:0 15px 10px;margin:0;font-size:11px;color:#5b6772;line-height:1.6">ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ • ทุกวันบันทึกข้อมูลได้</p><div class="annual-summary"><strong>สรุปยอดทั้งปี</strong><small>เงินสด</small><strong id="annual-cash">0.00</strong><small>นำฝาก/โอน</small><strong id="annual-transfer">0.00</strong><small>รวม</small><strong id="annual-total">0.00</strong><button class="btn" id="export-year">⇩ ส่งออก CSV ทั้งปี</button></div></aside><div id="right-widgets" aria-label="แผงด้านขวา"><aside id="online-users" aria-label="สถานะผู้ใช้งาน" hidden><div class="ou-panel"><div class="ou-current"><span id="ou-current-dot" class="ou-dot"></span><div class="ou-detail"><small>อุปกรณ์ปัจจุบัน</small><strong id="ou-name">—</strong><span id="ou-current-state" class="ou-state">รอตรวจสอบ</span></div></div><div class="ou-header"><div class="ou-heading">อุปกรณ์ออนไลน์</div><div id="ou-count">—</div></div><div id="ou-list"></div><div id="ou-connection" role="status">กำลังเชื่อมต่อ Realtime…</div></div></aside>
+</div><aside class="sidebar"><div class="sidebar-head"><div class="eyebrow period-heading"><span>เลือกช่วงเวลา</span><span class="connection-inline" role="status" aria-live="polite"><span id="connection-state" data-state="waiting">กำลังเชื่อมต่อ…</span><span class="connection-separator" aria-hidden="true">·</span><span id="online-inline">ออนไลน์ —</span></span></div><h2>เลือกเดือนและวันที่</h2><label for="year">ปี พ.ศ.</label><div class="year-controls"><button id="prev-year">‹</button><input id="year" type="number" min="2400" max="2900"><button id="next-year">›</button></div></div><nav class="month-list" id="months"></nav><p class="holiday-caveat" id="holiday-caveat" style="padding:0 15px 10px;margin:0;font-size:11px;color:#5b6772;line-height:1.6">ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • ทุกวันบันทึกข้อมูลได้</p><div class="annual-summary"><strong>สรุปยอดทั้งปี</strong><small>เงินสด</small><strong id="annual-cash">0.00</strong><small>นำฝาก/โอน</small><strong id="annual-transfer">0.00</strong><small>รวม</small><strong id="annual-total">0.00</strong><button class="btn" id="export-year">⇩ ส่งออก CSV ทั้งปี</button></div></aside><div id="right-widgets" aria-label="แผงด้านขวา"><aside id="online-users" aria-label="สถานะผู้ใช้งาน" hidden><div class="ou-panel"><div class="ou-current"><span id="ou-current-dot" class="ou-dot"></span><div class="ou-detail"><small>อุปกรณ์ปัจจุบัน</small><strong id="ou-name">—</strong><span id="ou-current-state" class="ou-state">รอตรวจสอบ</span></div></div><div class="ou-header"><div class="ou-heading">อุปกรณ์ออนไลน์</div><div id="ou-count">—</div></div><div id="ou-list"></div><div id="ou-connection" role="status">กำลังเชื่อมต่อ Realtime…</div></div></aside>
 <details id="book-transfer-summary" class="book-summary" open>
   <summary class="book-summary-head"><span>สรุปยอดใบเสร็จหักเงินโอนตามเล่ม</span><span aria-hidden="true" class="book-chevron">⌄</span></summary>
   <div class="book-summary-content">
@@ -1304,9 +1304,14 @@ const GOV_HOLIDAYS={
  '2026-10-23':'วันปิยมหาราช','2026-12-05':'วันพ่อแห่งชาติ','2026-12-07':'วันหยุดชดเชยวันพ่อแห่งชาติ',
  '2026-12-10':'วันรัฐธรรมนูญ','2026-12-31':'วันสิ้นปี'
 };
-const holidayReason=date=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';const dt=new Date(date+'T12:00:00');if(!Number.isFinite(dt.getTime()))return '';const dow=dt.getDay();return GOV_HOLIDAYS[date]||(dow===0?'วันอาทิตย์':dow===6?'วันเสาร์':'')};
+// วันหยุดพิเศษที่กำหนดสำหรับระบบใบสรุปการนำส่งเงิน
+const SPECIAL_HOLIDAYS={
+ '2026-12-16':'วันหยุดพิเศษ'
+};
+const holidayReason=date=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';const dt=new Date(date+'T12:00:00');if(!Number.isFinite(dt.getTime()))return '';const dow=dt.getDay();return SPECIAL_HOLIDAYS[date]||GOV_HOLIDAYS[date]||(dow===0?'วันอาทิตย์':dow===6?'วันเสาร์':'')};
 const isHoliday=date=>!!holidayReason(date);
 const isOfficialHoliday=date=>Object.prototype.hasOwnProperty.call(GOV_HOLIDAYS,date);
+const isSpecialHoliday=date=>Object.prototype.hasOwnProperty.call(SPECIAL_HOLIDAYS,date);
 const isWeekend=date=>{const d=new Date(date+'T12:00:00').getDay();return d===0||d===6};
 const previousWorkday=date=>{const dt=new Date(date+'T12:00:00');for(let i=0;i<370;i++){dt.setDate(dt.getDate()-1);const d=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;if(!isHoliday(d))return d}return null};
 const year=()=>Number(selected.slice(0,4))+543,month=()=>Number(selected.slice(5,7))-1;
@@ -1373,7 +1378,7 @@ function renderMonths(){
   el.appendChild(b);
   if(i===month()){
    const box=document.createElement('div');box.className='day-panel';
-   const legend=document.createElement('div');legend.className='day-legend';legend.textContent='เลือกวันที่ • จุดเขียว = มีข้อมูล • ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ • ทุกวันกรอกได้';box.appendChild(legend);
+   const legend=document.createElement('div');legend.className='day-legend';legend.textContent='เลือกวันที่ • จุดเขียว = มีข้อมูล • ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • ทุกวันกรอกได้';box.appendChild(legend);
    const grid=document.createElement('div');grid.className='day-grid';grid.setAttribute('aria-label','ปฏิทินเดือน'+MONTHS[i]+' เริ่มวันอาทิตย์ สิ้นสุดวันเสาร์');
    for(const weekday of ['อา','จ','อ','พ','พฤ','ศ','ส']){
     const head=document.createElement('span');head.className='day-weekday';head.textContent=weekday;grid.appendChild(head);
@@ -1386,7 +1391,7 @@ function renderMonths(){
    for(let day=1;day<=days;day++){
     const date=`${y}-${m}-${pad(day)}`;
     const btn=document.createElement('button');btn.type='button';
-    btn.className='day-button'+(date===selected?' current':'')+(hasDayData(date)?' saved-day':'')+(isOfficialHoliday(date)?' official-holiday':isWeekend(date)?' weekend-day':'');
+    btn.className='day-button'+(date===selected?' current':'')+(hasDayData(date)?' saved-day':'')+((isOfficialHoliday(date)||isSpecialHoliday(date))?' official-holiday':isWeekend(date)?' weekend-day':'');
     btn.textContent=String(day);btn.title=`${day} ${MONTHS[i]} ${year()}`+(holidayReason(date)?' • '+holidayReason(date):'')+(hasDayData(date)?' • มีข้อมูล':' • ยังไม่มีข้อมูล');
     btn.setAttribute('aria-label',btn.title);
     if(date===selected)btn.setAttribute('aria-current','date');
@@ -1396,7 +1401,7 @@ function renderMonths(){
    box.appendChild(grid);el.appendChild(box);
   }
  }
- $('holiday-caveat').textContent=year()===2569?'ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการทั่วประเทศ พ.ศ. 2569 • วันหยุดเฉพาะพื้นที่ไม่รวม • ทุกวันบันทึกได้':'ชมพู = เสาร์–อาทิตย์ • วันหยุดราชการปีนี้ยังไม่ยืนยัน • ทุกวันบันทึกได้';$('annual-cash').textContent=money(ac);$('annual-transfer').textContent=money(at);$('annual-total').textContent=money(ac+at);
+ $('holiday-caveat').textContent=year()===2569?'ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ พ.ศ. 2569 และวันหยุดพิเศษที่ระบบกำหนด • ทุกวันบันทึกได้':'ชมพู = เสาร์–อาทิตย์ • วันหยุดราชการปีนี้ยังไม่ยืนยัน • ทุกวันบันทึกได้';$('annual-cash').textContent=money(ac);$('annual-transfer').textContent=money(at);$('annual-total').textContent=money(ac+at);
 }
 $('date').onchange=e=>select(e.target.value);$('year').onchange=e=>{const y=Number(e.target.value);if(!Number.isInteger(y)||y<2400||y>2900){e.target.value=year();return}const max=new Date(y-543,month()+1,0).getDate();select(`${y-543}-${pad(month()+1)}-${pad(Math.min(Number(selected.slice(8)),max))}`)};
 for(const [id,diff] of [['prev-year',-1],['next-year',1]])$(id).onclick=()=>{const y=year()+diff;if(y<2400||y>2900)return;const max=new Date(y-543,month()+1,0).getDate();select(`${y-543}-${pad(month()+1)}-${pad(Math.min(Number(selected.slice(8)),max))}`)};
