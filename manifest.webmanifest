@@ -1,16 +1,26 @@
 {
-  "id": "./",
-  "name": "ใบสรุปการนำส่งเงิน",
+  "id": "./mobile.html",
+  "name": "สรุปยอดเงินประจำวัน",
   "short_name": "สรุปยอดเงิน",
   "lang": "th",
   "description": "ดูยอดรวม ยอดโอน และเงินสดประจำวัน",
-  "start_url": "./",
+  "start_url": "./mobile.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ecf1f8",
   "theme_color": "#203b4f",
   "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

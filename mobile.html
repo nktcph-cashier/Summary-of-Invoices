@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สรุปยอดเงินประจำวัน</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#203b4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="สรุปยอดเงิน">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#ecf1f8;color:#203b4f;font:16px/1.5 "Sarabun","Noto Sans Thai",Tahoma,system-ui,sans-serif}
+main{padding-block:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-bottom))}
+button,input{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #478db8;outline-offset:3px}
+#access{max-width:360px;width:calc(100% - 32px);margin:clamp(16px,12vh,120px) auto 0;text-align:center;background:white;border-radius:24px;box-shadow:0 10px 38px #1537540e;padding:28px 22px 24px}
+#access img{display:block;border-radius:22%;margin:auto}
+#access h1{font-size:22px;margin:16px 0 14px}
+#access label{display:block;font-size:15px;color:#526c7c}
+#pin{width:100%;padding:10px 0 10px .3em;margin:10px 0 14px;font-size:24px;text-align:center;letter-spacing:.3em;border:1px solid #cbd9e2;border-radius:12px;background:#f8fafc;color:#203b4f}
+.primary{min-height:48px;border:0;border-radius:12px;background:#087d50;color:white;padding:10px 18px;font-weight:700}
+#enter{width:100%}
+#access-message{color:#954012;font-size:14px;margin:12px 0 0}
+#access-message:empty{display:none}
+ main>#mobile-summary:not([hidden]){display:flex;flex-direction:column;gap:12px;max-width:430px;width:100%;margin:0 auto;padding:clamp(14px,4vw,20px);color:#203b4f;box-sizing:border-box}
+ #mobile-summary .ms-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px}
+ #mobile-summary h1{font-size:22px;font-weight:800;margin:0;line-height:1.35;color:#203b4f}
+ #mobile-summary svg{width:22px;height:22px;flex:none}
+ #mobile-summary button{font:inherit;color:inherit;cursor:pointer}
+ #mobile-summary button:focus-visible,#mobile-summary .ms-picker:focus-within{outline:2px solid #2879a1;outline-offset:3px}
+ #mobile-summary .ms-icon-button{border:0;background:transparent;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;padding:0;flex:none;color:#64788b}
+ #mobile-summary .ms-icon-button:disabled{opacity:.3;cursor:default}
+ #mobile-summary .ms-date{display:flex;align-items:center;gap:2px;border:1px solid #e0e7ef;background:white;border-radius:14px;min-height:52px;padding:3px;box-shadow:0 3px 12px #203b4f08}
+ #mobile-summary .ms-picker{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;height:44px;font-size:clamp(13px,3.8vw,16px);font-weight:750;white-space:nowrap;border-radius:8px}
+ #mobile-summary .ms-picker svg{width:19px;height:19px;color:#64788b}
+ #mobile-summary #ms-date{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;border:0;cursor:pointer}
+ #mobile-summary #ms-date::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer}
+ #mobile-summary .ms-today-row{text-align:center;margin:-5px 0 0}
+ #mobile-summary .ms-today-row[hidden],#mobile-summary .ms-warning[hidden]{display:none!important}
+ #mobile-summary #ms-today{background:none;border:0;padding:4px 12px;min-height:34px;color:#28638b;font-size:13px;font-weight:700}
+ #mobile-summary .ms-warning{margin:0;background:#fff3d9;color:#8b4b12;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+ #mobile-summary .ms-cards{display:grid;gap:12px}
+ #mobile-summary .ms-card{display:grid;align-content:center;gap:8px;padding:16px 18px;min-height:99px;border-radius:16px;background:#fff;color:#203b4f;border:1px solid #e0e7ef;box-shadow:0 3px 12px #203b4f0d}
+ #mobile-summary .ms-total{background:#203b4f;border-color:#203b4f;color:#fff}
+ #mobile-summary .ms-cash{background:#087d50;border-color:#087d50;color:#fff}
+ #mobile-summary .ms-caption{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;line-height:1.4}
+ #mobile-summary .ms-total .ms-caption{color:#d7e4eb}
+ #mobile-summary .ms-transfer .ms-caption{color:#526c7c}
+ #mobile-summary .ms-transfer svg{color:#397eb8}
+ #mobile-summary .ms-money{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.18;font-size:clamp(24px,7vw,30px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ #mobile-summary .ms-unit{font-size:12px;font-weight:600;opacity:.85}
+#mobile-summary .ms-header{position:relative;justify-content:center;min-height:48px;padding:0 44px}
+#mobile-summary h1{text-align:center;font-size:clamp(18px,5.5vw,22px)}
+#ms-logout{position:absolute;right:0;top:2px}
+#mobile-summary .ms-picker{font-size:clamp(14px,4.1vw,16px)}
+#mobile-summary .ms-card{min-width:0}
+#mobile-summary .ms-money{min-width:0}
+#mobile-summary .ms-money span{min-width:0}
+#mobile-summary #ms-today{min-height:42px}
+#mobile-summary .ms-cash .ms-caption{color:#fff}
+#mobile-summary .ms-warning{text-align:center}
+#mobile-summary #retry{background:transparent;border:1px solid currentColor;padding:7px 14px;border-radius:10px;align-self:center;color:#205071}
+@media(max-width:350px){#mobile-summary .ms-picker{gap:4px;font-size:13px}#mobile-summary .ms-card{padding:14px}#mobile-summary .ms-money{font-size:23px}}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="access">
+<img width="76" height="76" src="icons/icon-180.png" alt="">
+<h1>สรุปยอดประจำวัน</h1>
+<form id="signin" autocomplete="off">
+ <label for="pin">รหัส PIN 6 หลัก</label>
+ <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+ <button id="enter" class="primary" disabled>เข้าสู่ระบบ</button>
+</form>
+<p role="status" id="access-message">กำลังเชื่อมต่อ…</p>
+<noscript>กรุณาเปิด JavaScript เพื่อดูยอดเงิน</noscript>
+</section>
+<section hidden id="mobile-summary" aria-labelledby="ms-title">
+ <header class="ms-header"><h1 id="ms-title">สรุปยอดประจำวัน</h1><button id="ms-logout" type="button" class="ms-icon-button" aria-label="ออกจากระบบ" title="ออกจากระบบ"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m12-8h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg></button></header>
+ <div class="ms-date">
+  <button type="button" id="ms-prev" class="ms-icon-button" aria-label="วันก่อนหน้า"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="ms-picker"><span id="ms-date-label" aria-hidden="true">—</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="ms-date" type="date" lang="th" aria-label="เลือกวันที่ดูยอดย้อนหลัง"></div>
+  <button type="button" id="ms-next" class="ms-icon-button" aria-label="วันถัดไป"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+ </div>
+ <div class="ms-today-row" id="ms-today-row" hidden><button type="button" id="ms-today">กลับมาวันนี้</button></div>
+ <p class="ms-warning" id="ms-warning" role="status" hidden></p>
+ <div class="ms-cards" aria-live="polite"><div class="ms-card ms-total"><div class="ms-caption"><span>ยอดรวม</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2"/><path d="M16 8h5v8h-5a4 4 0 0 1 0-8Z"/><path d="M16 12h.01"/></svg></div><div class="ms-money"><span id="ms-total">—</span><span class="ms-unit">บาท</span></div></div><div class="ms-card ms-transfer"><div class="ms-caption"><span>ยอดโอน</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg></div><div class="ms-money"><span id="ms-transfer">—</span><span class="ms-unit">บาท</span></div></div><div class="ms-card ms-cash"><div class="ms-caption"><span>เงินสด</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></div><div class="ms-money"><span id="ms-cash">—</span><span class="ms-unit">บาท</span></div></div></div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+<script id="monitor">
+(()=>{
+'use strict';
+const firebaseConfig={"apiKey":"AIzaSyC6TRRm5nsWTmPtla2lrtJ0gprYtKNBUT8","authDomain":"nktcph-cashier-7a9d6.firebaseapp.com","databaseURL":"https://nktcph-cashier-7a9d6-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"nktcph-cashier-7a9d6","storageBucket":"nktcph-cashier-7a9d6.firebasestorage.app","messagingSenderId":"692298460691","appId":"1:692298460691:web:8ef95240a1d0654e0699e6","measurementId":"G-2TKX2TTKKJ"};
+const PIN_EMAIL='pin@login.example.invalid';
+const el=id=>document.getElementById(id);
+const form=el('signin'),pin=el('pin'),enter=el('enter'),access=el('access'),panel=el('mobile-summary');
+const loginText=el('access-message'),notice=el('ms-warning'),picker=el('ms-date');
+const retry=document.createElement('button');
+retry.id='retry';retry.type='button';retry.textContent='ลองอีกครั้ง';retry.hidden=true;notice.after(retry);
+const amountFormat=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const thDate=new Intl.DateTimeFormat('th-TH-u-ca-buddhist-nu-latn',{timeZone:'Asia/Bangkok',day:'numeric',month:'long',year:'numeric'});
+const today=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+const valid=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>='1857-01-01'&&date<=today()&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date;
+function sums(record){
+ function rows(field){
+  if(record[field]==null)return [];
+  const data=JSON.parse(record[field]);
+  if(!data||!Array.isArray(data.rows))throw new Error('Invalid rows');
+  return data.rows;
+ }
+ const main=rows('main_json'),transfer=rows('transfer_json');
+ const num=s=>Math.max(0,Number(String(s||'').replace(/,/g,''))||0);
+ const sum=(list,key)=>list.reduce((v,r)=>v+num(r[key]),0);
+ const total=sum(main,'cash'),na=sum(transfer,'na'),tr=sum(transfer,'transfer');
+ const values=[total,na+tr,total-tr-na];
+ if(!values.every(Number.isFinite))throw new Error('Invalid amount');
+ return values.map(v=>amountFormat.format(v||0));
+}
+let app,db,auth,ready=false,attempt=0,allowed=false,connected=false,selected=today(),followToday=true;
+let active=null,rights=null,network=null,seq=0,accessTimer=0,dayTimer=0,lastUse=0;
+const idleLimit=30*60*1000;
+const fields=['ms-total','ms-transfer','ms-cash'];
+function status(text,canRetry=false){
+ notice.textContent=text;notice.hidden=!text;retry.hidden=!canRetry;
+}
+function clearNumbers(){for(const key of fields)el(key).textContent='—'}
+function stopDay(){
+ seq++;clearTimeout(dayTimer);
+ if(active)active.ref.off('value',active.fn);
+ active=null;clearNumbers();
+}
+function release(){
+ stopDay();clearTimeout(accessTimer);
+ if(rights)rights.ref.off('value',rights.fn);
+ if(network)network.ref.off('value',network.fn);
+ rights=null;network=null;connected=false;allowed=false;
+}
+function updateLogin(){enter.disabled=!ready||pin.disabled||!/^\d{6}$/.test(pin.value)}
+async function leave(message=''){
+ ++attempt;release();panel.hidden=true;access.hidden=false;pin.value='';pin.disabled=true;
+ loginText.textContent=message;updateLogin();
+ try{await auth.signOut()}catch{location.reload();return}
+ pin.disabled=false;updateLogin();
+}
+function paintDate(){
+ picker.min='1857-01-01';picker.max=today();picker.value=selected;
+ const title=thDate.format(new Date(selected+'T12:00:00+07:00'));
+ el('ms-date-label').textContent=title;
+ picker.setAttribute('aria-label','เลือกวันที่ '+title);
+ el('ms-next').disabled=selected>=picker.max;
+ el('ms-prev').disabled=selected<=picker.min;
+ el('ms-today-row').hidden=selected===picker.max;
+}
+function watch(){
+ stopDay();paintDate();
+ if(!allowed)return;
+ if(!connected){status('ขาดการเชื่อมต่อ กำลังรอข้อมูลล่าสุด…');return}
+ status('กำลังโหลดยอดเงิน…');
+ const ticket=seq,day=selected;
+ const ref=db.ref('remittance_days/'+day);
+ const fn=snapshot=>{
+  if(ticket!==seq||!allowed||selected!==day)return;
+  clearTimeout(dayTimer);
+  const record=snapshot.val();
+  if(!record||record.main_json==null&&record.transfer_json==null){
+   clearNumbers();status('ยังไม่มีข้อมูลสำหรับวันที่เลือก');return;
+  }
+  try{
+   if(record.day&&record.day!==day)throw new Error('Day mismatch');
+   const values=sums(record);
+   fields.forEach((id,i)=>{el(id).textContent=values[i]});
+   status('');
+  }catch{clearNumbers();status('อ่านข้อมูลของวันนี้ไม่ได้ กรุณาตรวจสอบจากหน้าหลัก',true)}
+ };
+ active={ref,fn};
+ dayTimer=setTimeout(()=>{if(ticket===seq)status('การโหลดใช้เวลานาน กรุณาตรวจสอบการเชื่อมต่อ',true)},15000);
+ ref.on('value',fn,()=>{
+  if(ticket!==seq)return;
+  stopDay();status('โหลดข้อมูลไม่ได้ กรุณาตรวจสอบสิทธิ์หรือการเชื่อมต่อ',true);
+ });
+}
+function choose(date){
+ if(!allowed)return;
+ if(!valid(date)){paintDate();return}
+ followToday=date===today();selected=date;watch();
+}
+function step(n){const d=new Date(selected);d.setUTCDate(d.getUTCDate()+n);choose(d.toISOString().slice(0,10))}
+el('ms-prev').onclick=()=>step(-1);
+el('ms-next').onclick=()=>step(1);
+picker.onchange=()=>choose(picker.value);
+el('ms-today').onclick=()=>choose(today());
+retry.onclick=watch;
+el('ms-logout').onclick=()=>leave();
+function monitor(user,key){
+ const permitted=db.ref('allowed_users/'+user.uid),online=db.ref('.info/connected');
+ const failed=()=>{if(key===attempt)leave('ไม่สามารถยืนยันสิทธิ์ดูยอดเงินได้')};
+ const net=snap=>{
+  if(key!==attempt)return;
+  connected=snap.val()===true;
+  if(allowed)watch();
+ };
+ const check=snap=>{
+  if(key!==attempt)return;
+  clearTimeout(accessTimer);
+  if(!snap.val()){failed();return}
+  if(allowed)return;
+  allowed=true;lastUse=Date.now();followToday=true;selected=today();
+  access.hidden=true;panel.hidden=false;watch();
+ };
+ rights={ref:permitted,fn:check};network={ref:online,fn:net};
+ accessTimer=setTimeout(failed,18000);
+ online.on('value',net,failed);
+ permitted.on('value',check,failed);
+}
+function checkClock(){
+ if(!allowed)return;
+ if(Date.now()-lastUse>=idleLimit){leave('ออกจากระบบแล้ว เนื่องจากไม่มีการใช้งาน 30 นาที');return}
+ if(picker.max!==today()){if(followToday)choose(today());else paintDate()}
+}
+for(const ev of ['pointerdown','keydown','touchstart','input']){
+ document.addEventListener(ev,()=>{checkClock();if(allowed)lastUse=Date.now()},{passive:true});
+}
+setInterval(checkClock,10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkClock()});
+window.addEventListener('pageshow',checkClock);
+pin.oninput=()=>{pin.value=pin.value.replace(/\D/g,'').slice(0,6);updateLogin()};
+form.onsubmit=async event=>{
+ event.preventDefault();
+ if(enter.disabled||!ready||pin.disabled)return;
+ const key=++attempt,secret=pin.value;
+ pin.value='';pin.disabled=true;updateLogin();loginText.textContent='กำลังตรวจสอบสิทธิ์…';
+ try{
+  const result=await auth.signInWithEmailAndPassword(PIN_EMAIL,secret);
+  if(key!==attempt)return;
+  if(!result.user||result.user.isAnonymous||result.user.email?.toLowerCase()!==PIN_EMAIL){await leave('บัญชีนี้ไม่มีสิทธิ์ดูยอดเงิน');return}
+  monitor(result.user,key);
+ }catch(error){
+  if(key!==attempt)return;
+  const message=error.code==='auth/too-many-requests'?'ลองหลายครั้งเกินไป กรุณารอสักครู่':error.code==='auth/network-request-failed'?'เชื่อมต่อไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต':'เข้าสู่ระบบไม่ได้ กรุณาตรวจสอบ PIN และสิทธิ์';
+  await leave(message);
+ }
+};
+(async()=>{
+ try{
+  app=firebase.initializeApp(firebaseConfig,'daily-monitor');
+  auth=app.auth();db=app.database();
+  await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+  ready=true;loginText.textContent='';updateLogin();
+ }catch{loginText.textContent='เชื่อมต่อ Firebase ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วโหลดหน้าใหม่'}
+})();
+})();
+</script>
+</body>
+</html>
