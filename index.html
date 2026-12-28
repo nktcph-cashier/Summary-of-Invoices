@@ -678,6 +678,19 @@ body.auth-checking .cloud-auth .cloud-login{display:none!important}
   </div>
 </div></div>
 <div class="cloud-toolbar"><span id="cloud-status">ยังไม่เชื่อมฐานข้อมูล</span><button class="btn" id="cloud-import" type="button" hidden>นำเข้าข้อมูลเดิมจากเครื่องนี้</button><button class="btn" id="cloud-refresh" type="button" hidden>โหลดข้อมูลใหม่</button></div>
+
+<section id="mobile-summary" aria-labelledby="ms-title">
+ <header class="ms-header"><h1 id="ms-title">สรุปยอดประจำวัน</h1><button id="ms-logout" type="button" class="ms-icon-button" aria-label="ออกจากระบบ" title="ออกจากระบบ"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m12-8h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg></button></header>
+ <div class="ms-date">
+  <button type="button" id="ms-prev" class="ms-icon-button" aria-label="วันก่อนหน้า"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="ms-picker"><span id="ms-date-label" aria-hidden="true">—</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><input id="ms-date" type="date" lang="th" aria-label="เลือกวันที่ดูยอดย้อนหลัง"></div>
+  <button type="button" id="ms-next" class="ms-icon-button" aria-label="วันถัดไป"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+ </div>
+ <div class="ms-today-row" id="ms-today-row" hidden><button type="button" id="ms-today">กลับมาวันนี้</button></div>
+ <p class="ms-warning" id="ms-warning" role="status" hidden></p>
+ <div class="ms-cards" aria-live="polite"><div class="ms-card ms-total"><div class="ms-caption"><span>ยอดรวม</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2"/><path d="M16 8h5v8h-5a4 4 0 0 1 0-8Z"/><path d="M16 12h.01"/></svg></div><div class="ms-money"><span id="ms-total">—</span><span class="ms-unit">บาท</span></div></div><div class="ms-card ms-transfer"><div class="ms-caption"><span>ยอดโอน</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg></div><div class="ms-money"><span id="ms-transfer">—</span><span class="ms-unit">บาท</span></div></div><div class="ms-card ms-cash"><div class="ms-caption"><span>เงินสด</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></div><div class="ms-money"><span id="ms-cash">—</span><span class="ms-unit">บาท</span></div></div></div>
+</section>
+
 <main class="wrap">
 <header class="top"><div class="brand"><div><h1>ใบสรุปการนำส่งเงิน</h1><p class="subtitle">บันทึกเลขที่ใบเสร็จ รายการ และยอดเงินประจำวัน</p><div id="connection-warning" role="status" hidden></div></div></div><div class="action-strip"><div class="actions"><button class="btn" id="cloud-logout" type="button">ออกจากระบบ</button><button class="btn" id="copy-previous">⧉ คัดลอกข้อมูล</button><button class="btn" id="export">⇩ ส่งออก CSV</button><button class="btn" id="refresh-main" type="button" title="โหลดข้อมูลล่าสุด">↻ รีเฟรช</button><button class="btn danger" id="reset">✕ ล้างข้อมูล</button><button class="btn" id="lock">🔒 ล็อกวันนี้</button></div><div class="print-position"><button class="btn" id="export-excel" type="button">⇩ ส่งออก Excel</button><button class="btn" id="cash-count-open" type="button">฿ นับเงิน</button><button class="btn" id="print" type="button">⎙ พิมพ์</button></div></div></header>
 <div class="workspace"><div class="ledger-main">
@@ -2622,3 +2635,92 @@ $('print').onclick=()=>{ps.showModal();refreshPrintPreview()};$('ps-toggle-setti
 @media(max-height:650px){#cloud-auth{padding:58px 14px 30px!important;}#cloud-auth .login-showcase{margin-top:-48px!important;gap:12px!important;}#cloud-auth .hospital-emblem{height:120px!important;}#cloud-auth .login-form-panel{padding:12px 20px 22px!important;}#cloud-auth .login-form-panel h2{margin-bottom:14px!important;}#cloud-auth .pin-entry{height:48px!important;margin-bottom:12px!important;}#cloud-auth #cloud-login{height:48px!important;}}
 @media print{#cloud-auth{display:none!important;}}
 </style>
+
+<style id="mobile-summary-style">
+#mobile-summary{display:none}
+@media screen and (max-width:760px), screen and (max-width:950px) and (max-height:500px) and (pointer:coarse){
+ body.cloud-ready{background:#ecf1f8!important}
+ body.cloud-ready>main.wrap,body.cloud-ready>.cloud-toolbar{display:none!important}
+ body.cloud-ready>#mobile-summary{display:flex!important;flex-direction:column;gap:12px;max-width:430px;width:100%;margin:0 auto;padding:clamp(14px,4vw,20px);color:#203b4f;box-sizing:border-box}
+ #mobile-summary .ms-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px}
+ #mobile-summary h1{font-size:22px;font-weight:800;margin:0;line-height:1.35;color:#203b4f}
+ #mobile-summary svg{width:22px;height:22px;flex:none}
+ #mobile-summary button{font:inherit;color:inherit;cursor:pointer}
+ #mobile-summary button:focus-visible,#mobile-summary .ms-picker:focus-within{outline:2px solid #2879a1;outline-offset:3px}
+ #mobile-summary .ms-icon-button{border:0;background:transparent;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;padding:0;flex:none;color:#64788b}
+ #mobile-summary .ms-icon-button:disabled{opacity:.3;cursor:default}
+ #mobile-summary .ms-date{display:flex;align-items:center;gap:2px;border:1px solid #e0e7ef;background:white;border-radius:14px;min-height:52px;padding:3px;box-shadow:0 3px 12px #203b4f08}
+ #mobile-summary .ms-picker{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;height:44px;font-size:clamp(13px,3.8vw,16px);font-weight:750;white-space:nowrap;border-radius:8px}
+ #mobile-summary .ms-picker svg{width:19px;height:19px;color:#64788b}
+ #mobile-summary #ms-date{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;border:0;cursor:pointer}
+ #mobile-summary #ms-date::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer}
+ #mobile-summary .ms-today-row{text-align:center;margin:-5px 0 0}
+ #mobile-summary .ms-today-row[hidden],#mobile-summary .ms-warning[hidden]{display:none!important}
+ #mobile-summary #ms-today{background:none;border:0;padding:4px 12px;min-height:34px;color:#28638b;font-size:13px;font-weight:700}
+ #mobile-summary .ms-warning{margin:0;background:#fff3d9;color:#8b4b12;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+ #mobile-summary .ms-cards{display:grid;gap:12px}
+ #mobile-summary .ms-card{display:grid;align-content:center;gap:8px;padding:16px 18px;min-height:99px;border-radius:16px;background:#fff;color:#203b4f;border:1px solid #e0e7ef;box-shadow:0 3px 12px #203b4f0d}
+ #mobile-summary .ms-total{background:#203b4f;border-color:#203b4f;color:#fff}
+ #mobile-summary .ms-cash{background:#087d50;border-color:#087d50;color:#fff}
+ #mobile-summary .ms-caption{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;line-height:1.4}
+ #mobile-summary .ms-total .ms-caption{color:#d7e4eb}
+ #mobile-summary .ms-transfer .ms-caption{color:#526c7c}
+ #mobile-summary .ms-transfer svg{color:#397eb8}
+ #mobile-summary .ms-money{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.18;font-size:clamp(24px,7vw,30px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ #mobile-summary .ms-unit{font-size:12px;font-weight:600;opacity:.85}
+}
+@media print{#mobile-summary{display:none!important}}
+</style>
+<script id="mobile-summary-script">
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const date=byId('date'), picker=byId('ms-date');
+ const pad=n=>String(n).padStart(2,'0');
+ const iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+ const today=()=>iso(new Date());
+ const valid=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(new Date(v+'T12:00:00').getTime());
+ function paint(){
+  const day=date.value;
+  if(valid(day)){
+   picker.max=today();
+   if(picker.value!==day)picker.value=day;
+   byId('ms-date-label').textContent=byId('date-thai').textContent||day;
+   byId('ms-next').disabled=day>=today();
+   byId('ms-today-row').hidden=day===today();
+  }
+  for(const key of ['total','transfer','cash']){
+   const value=byId('card-'+key).textContent;
+   if(byId('ms-'+key).textContent!==value)byId('ms-'+key).textContent=value;
+  }
+  const connection=byId('connection-state'), sourceWarning=byId('connection-warning'), warning=byId('ms-warning');
+  let message=sourceWarning.hidden?'':sourceWarning.textContent;
+  if(connection.dataset.state==='offline')message='ไม่ได้เชื่อมต่ออินเทอร์เน็ต · ยอดอาจไม่ใช่ข้อมูลล่าสุด';
+  else if(connection.dataset.state==='waiting'&&!message)message='กำลังตรวจสอบการเชื่อมต่อ…';
+  warning.hidden=!message;
+  if(warning.textContent!==message)warning.textContent=message;
+ }
+ function choose(day){
+  if(!valid(day)||day>today()){paint();return}
+  if(day!==date.value){date.value=day;date.dispatchEvent(new Event('change',{bubbles:true}));}
+  paint();
+ }
+ function shift(n){
+  const d=new Date(date.value+'T12:00:00');
+  if(!Number.isFinite(d.getTime()))return;
+  d.setDate(d.getDate()+n);choose(iso(d));
+ }
+ byId('ms-prev').addEventListener('click',()=>shift(-1));
+ byId('ms-next').addEventListener('click',()=>shift(1));
+ byId('ms-today').addEventListener('click',()=>choose(today()));
+ picker.addEventListener('change',()=>choose(picker.value));
+ byId('ms-logout').addEventListener('click',()=>byId('cloud-logout').click());
+ const observer=new MutationObserver(paint);
+ for(const id of ['date-thai','card-total','card-transfer','card-cash','connection-state','connection-warning']){
+  observer.observe(byId(id),{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['hidden','data-state']});
+ }
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
+ window.addEventListener('pageshow',paint);
+ paint();
+})();
+</script>
