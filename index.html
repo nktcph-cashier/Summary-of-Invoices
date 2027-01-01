@@ -664,6 +664,14 @@ body.auth-checking .cloud-auth .cloud-login{display:none!important}
 .print-preview-dialog .pp-meta .sender-picker-inline .sender-picker:focus{outline:none}
 @media(max-width:900px){.print-preview-dialog .pp-meta{grid-template-columns:1fr 1fr;gap:7px}.print-preview-dialog .pp-meta-date{grid-column:1;grid-row:1;justify-self:start}.print-preview-dialog .pp-meta-paper{grid-column:2;grid-row:1;justify-self:end}.print-preview-dialog .pp-meta .sender-picker-inline{grid-column:1/-1;grid-row:2;justify-self:center;width:min(310px,100%)}}
 </style>
+<style id="holiday-readonly-style">
+.holiday-hidden{display:none!important}
+.holiday-table-message{display:block;padding:15px 8px;color:#8f2c2c;background:#fff6f6;font-size:14px;font-weight:700;text-align:center;border-radius:8px}
+.holiday-read-value{display:block;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 5px;color:inherit}
+.holiday-sender-value{font-size:13px;font-weight:600;color:inherit}
+.holiday-locked-day #lock-banner{border-color:#f0a8a8;background:#fff0f0;color:#a51c1c}
+.holiday-locked-day #lock:disabled,.holiday-locked-day #cash-count-open:disabled{opacity:.55;cursor:not-allowed}
+</style>
 </head>
 <body class="auth-checking">
 <div id="cloud-auth" class="cloud-auth">
@@ -702,7 +710,7 @@ body.auth-checking .cloud-auth .cloud-login{display:none!important}
 
 </tfoot></table></div><div class="transfer-notice" id="duplicate-notice" role="alert" aria-live="polite"></div></section>
 <div class="below">● ทุกบัญชีที่ได้รับอนุญาตใช้ฐานข้อมูลกลางเดียวกัน • บันทึกแล้วเครื่องอื่นจะเห็นโดยอัตโนมัติ • หากแก้ตารางเดียวกันพร้อมกัน ข้อมูลที่บันทึกทีหลังอาจทับการแก้ไขก่อนหน้า • วัน/เวลาที่ล็อกยังต้องปลดล็อกก่อนแก้ไข</div>
-</div><aside class="sidebar"><div class="sidebar-head"><div class="eyebrow period-heading"><span>เลือกช่วงเวลา</span><span class="connection-inline" role="status" aria-live="polite"><span id="connection-state" data-state="waiting">กำลังเชื่อมต่อ…</span><span class="connection-separator" aria-hidden="true">·</span><span id="online-inline">ออนไลน์ —</span></span></div><h2>เลือกเดือนและวันที่</h2><label for="year">ปี พ.ศ.</label><div class="year-controls"><button id="prev-year">‹</button><input id="year" type="number" min="2400" max="2900"><button id="next-year">›</button></div></div><nav class="month-list" id="months"></nav><p class="holiday-caveat" id="holiday-caveat" style="padding:0 15px 10px;margin:0;font-size:11px;color:#5b6772;line-height:1.6">ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • ทุกวันบันทึกข้อมูลได้</p><div class="annual-summary"><strong>สรุปยอดทั้งปี</strong><small>เงินสด</small><strong id="annual-cash">0.00</strong><small>นำฝาก/โอน</small><strong id="annual-transfer">0.00</strong><small>รวม</small><strong id="annual-total">0.00</strong><button class="btn" id="export-year">⇩ ส่งออก CSV ทั้งปี</button></div></aside><div id="right-widgets" aria-label="แผงด้านขวา"><aside id="online-users" aria-label="สถานะผู้ใช้งาน" hidden><div class="ou-panel"><div class="ou-current"><span id="ou-current-dot" class="ou-dot"></span><div class="ou-detail"><small>อุปกรณ์ปัจจุบัน</small><strong id="ou-name">—</strong><span id="ou-current-state" class="ou-state">รอตรวจสอบ</span></div></div><div class="ou-header"><div class="ou-heading">อุปกรณ์ออนไลน์</div><div id="ou-count">—</div></div><div id="ou-list"></div><div id="ou-connection" role="status">กำลังเชื่อมต่อ Realtime…</div></div></aside>
+</div><aside class="sidebar"><div class="sidebar-head"><div class="eyebrow period-heading"><span>เลือกช่วงเวลา</span><span class="connection-inline" role="status" aria-live="polite"><span id="connection-state" data-state="waiting">กำลังเชื่อมต่อ…</span><span class="connection-separator" aria-hidden="true">·</span><span id="online-inline">ออนไลน์ —</span></span></div><h2>เลือกเดือนและวันที่</h2><label for="year">ปี พ.ศ.</label><div class="year-controls"><button id="prev-year">‹</button><input id="year" type="number" min="2400" max="2900"><button id="next-year">›</button></div></div><nav class="month-list" id="months"></nav><p class="holiday-caveat" id="holiday-caveat" style="padding:0 15px 10px;margin:0;font-size:11px;color:#5b6772;line-height:1.6">ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • วันหยุดอ่านอย่างเดียว</p><div class="annual-summary"><strong>สรุปยอดทั้งปี</strong><small>เงินสด</small><strong id="annual-cash">0.00</strong><small>นำฝาก/โอน</small><strong id="annual-transfer">0.00</strong><small>รวม</small><strong id="annual-total">0.00</strong><button class="btn" id="export-year">⇩ ส่งออก CSV ทั้งปี</button></div></aside><div id="right-widgets" aria-label="แผงด้านขวา"><aside id="online-users" aria-label="สถานะผู้ใช้งาน" hidden><div class="ou-panel"><div class="ou-current"><span id="ou-current-dot" class="ou-dot"></span><div class="ou-detail"><small>อุปกรณ์ปัจจุบัน</small><strong id="ou-name">—</strong><span id="ou-current-state" class="ou-state">รอตรวจสอบ</span></div></div><div class="ou-header"><div class="ou-heading">อุปกรณ์ออนไลน์</div><div id="ou-count">—</div></div><div id="ou-list"></div><div id="ou-connection" role="status">กำลังเชื่อมต่อ Realtime…</div></div></aside>
 <details id="book-transfer-summary" class="book-summary" open>
   <summary class="book-summary-head"><span>สรุปยอดใบเสร็จหักเงินโอนตามเล่ม</span><span aria-hidden="true" class="book-chevron">⌄</span></summary>
   <div class="book-summary-content">
@@ -1019,7 +1027,7 @@ function cloudStartLive(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudScheduleRemoteRefresh()});
 window.addEventListener('focus',()=>cloudScheduleRemoteRefresh());
 window.cloudQueue=(day,column,payload)=>{
- if(!cloudReady||!cloudUser)return;
+ if(window.remittanceHolidayLocked?.(day)||!cloudReady||!cloudUser)return;
  cloudPendingOwner=cloudUser.id;
  const record=cloudPending.get(day)||{},prior=record[column];
  const base=prior?prior.base:cloudBaseline.get(day)?.[column]??null;
@@ -1045,7 +1053,7 @@ function cloudFlush(){
   }
   clearTimeout(cloudTimer);cloudTimer=null;
   cloudStatus('✓ บันทึก Firebase สำเร็จ · รวมการแก้ไขรายช่อง');
-  for(const id of ['saved','transfer-saved']){const el=document.getElementById(id);if(el)el.textContent='บันทึก Firebase แล้ว'}
+  for(const id of ['saved','transfer-saved']){const el=document.getElementById(id);if(el&&!window.remittanceHolidayLocked?.())el.textContent='บันทึก Firebase แล้ว'}
  })().catch(err=>{cloudStatus('⚠ บันทึกไม่ได้: '+err.message+' · ข้อมูลยังอยู่บนหน้าจอ ห้ามรีเฟรช');throw err}).finally(()=>{cloudSaving=false;cloudScheduleRemoteRefresh()});
  return cloudChain;
 }
@@ -1084,13 +1092,15 @@ window.cloudPullOnDayChange=()=>cloudScheduleRemoteRefresh();
 // Clear the selected shared day only after both Firebase writes succeed.
 // Never tell the operator that the day was cleared just because local state changed.
 window.cloudClearSharedDay=async(day,emptyMain,emptyTransfers)=>{
+ if(window.remittanceHolidayLocked?.(day))throw new Error('วันหยุด: ไม่อนุญาตให้ล้างข้อมูล');
  if(!cloudReady||!cloudUser||cloudClearing||!/^\d{4}-\d{2}-\d{2}$/.test(day))throw new Error('ยังไม่พร้อมล้างข้อมูล');
  cloudClearing=true;const panel=document.querySelector('.workspace'),wasInert=panel?.inert;if(panel)panel.inert=true;
  try{
   if(cloudPending.size)await cloudFlush();await cloudChain;
   const old=await cloudFetchDay(day),baseline=cloudBaseline.get(day)||cloudParts(null);
   if(!cloudMerge.same(cloudParts(old),baseline)||old?.main_data?.locked)throw new Error('ข้อมูลเปลี่ยนจากอีกเครื่อง กรุณาตรวจสอบก่อนล้าง');
-  const saved=await cloudCAS(day,old,{main_data:emptyMain,transfer_data:emptyTransfers});
+  if(window.remittanceHolidayLocked?.(day))throw new Error('วันหยุด: ไม่อนุญาตให้ล้างข้อมูล');
+   const saved=await cloudCAS(day,old,{main_data:emptyMain,transfer_data:emptyTransfers});
   if(!saved)throw new Error('ข้อมูลเปลี่ยนระหว่างล้าง หรือไม่มีสิทธิ์ UPDATE');
   cloudBaseline.set(day,cloudCopy(cloudParts(saved)));cloudApplyingRemote=true;
   try{window.cloudApplySelectedDay(day,saved.main_data,saved.transfer_data)}finally{cloudApplyingRemote=false;}
@@ -1407,7 +1417,7 @@ function holidayOfficialName(date){
 }
 function holidaySyncCaption(){
  const cy=String(year()-543),m=holidayYearsMeta[cy];
- const base='ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • ทุกวันบันทึกได้';
+ const base='ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • วันหยุดอ่านอย่างเดียว';
  const provisional=cy==='2027'?' • ปี 2570 วันพืชมงคล/ชดเชย 20 ก.ค. ยังอาจเปลี่ยนตามประกาศ':'';
  const coverage=m?(m.pending?' • รายการทั้งปียังรอประกาศยืนยัน':''):(cy==='2026'||cy==='2027'?'':' • ยังไม่มีข้อมูลวันหยุดครบปีนี้');
  const checked=m?.sourceChecked?' • แหล่งตรวจล่าสุด '+m.sourceChecked:'';
@@ -1421,7 +1431,14 @@ function holidaySyncCaption(){
   holidaySyncState==='cached'?' • ใช้ข้อมูล Holiday API ที่เก็บไว้':' • Offline: ใช้ปฏิทินสำรอง';
  return base+note+coverage+checked+provisional;
 }
-function holidayUpdateCalendar(){if(typeof renderMonths==='function'&&$('months')&&state)renderMonths()}
+function holidayUpdateCalendar(){
+ if(typeof renderMonths!=='function'||!$('months')||!state)return;
+ renderMonths();
+ // API may announce a new holiday while an operator has this day open.
+ // Refresh form only on a holiday-mode change, never on routine polling.
+ if(renderedHolidayDay===selected&&(renderedHolidayMode!==holidayDayLocked()||
+    (holidayDayLocked()&&renderedHolidayReason!==holidayReason(selected))))renderRows();
+}
 async function holidayRefresh(force=false){
  if(!holidayConfigured())return false;
  if(holidaySyncInFlight)return holidaySyncInFlight;
@@ -1466,7 +1483,11 @@ const year=()=>Number(selected.slice(0,4))+543,month=()=>Number(selected.slice(5
 // วันในอนาคต: ไม่ล็อกล่วงหน้าและไม่อนุญาตให้กดล็อกด้วยตนเอง
 const localDay=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
 const cutoffTime=day=>new Date(day+'T17:00:00').getTime();
+const holidayDayLocked=(date=selected)=>isHoliday(date);
+window.remittanceHolidayLocked=holidayDayLocked;
+let renderedHolidayDay=null,renderedHolidayMode=false,renderedHolidayReason='';
 const lock=()=>{
+ if(holidayDayLocked())return true; // วันหยุดทุกประเภทห้ามแก้ไข แม้มีรหัสปลดล็อก/เป็นวันล่วงหน้า
  if(!state)return false;
  if(selected>localDay())return false; // วันล่วงหน้าเปิดให้แก้ไขเสมอ
  if(state.locked)return true; // การล็อกด้วยตนเองมีผลทันที
@@ -1480,6 +1501,7 @@ const lock=()=>{
  return Number(state.unlockUntil)>now && Number(state.unlockedForCutoff)===cutoff ? false : true;
 };
 const lockReason=()=>{
+ if(holidayDayLocked())return 'วันหยุด: '+holidayReason(selected)+' • ดูข้อมูลเดิมได้เท่านั้น ไม่สามารถปลดล็อกหรือบันทึกได้';
  if(!lock())return '';
  if(state.locked)return 'ล็อกข้อมูลแล้ว ต้องปลดล็อกก่อนแก้ไข';
  return selected===localDay()?'ล็อกอัตโนมัติเวลา 17:00 น.':'ครบเวลาปลดล็อก 1 ชั่วโมง หรือยังไม่ได้ปลดล็อกวันที่เลือก';
@@ -1487,7 +1509,7 @@ const lockReason=()=>{
 
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function totals(data=state){return (data.rows||[]).reduce((a,r)=>({cash:a.cash+num(r.cash),transfer:a.transfer+num(r.transfer)}),{cash:0,transfer:0})}
-function persist(){store[selected]=state;try{localStorage.setItem(KEY,JSON.stringify(store));$('saved').textContent='กำลังบันทึกออนไลน์…'}catch(e){$('saved').textContent='บันทึกในเครื่องไม่สำเร็จ'}window.cloudQueue?.(selected,'main_data',state);renderMonths()}
+function persist(){if(holidayDayLocked())return;store[selected]=state;try{localStorage.setItem(KEY,JSON.stringify(store));$('saved').textContent='กำลังบันทึกออนไลน์…'}catch(e){$('saved').textContent='บันทึกในเครื่องไม่สำเร็จ'}window.cloudQueue?.(selected,'main_data',state);renderMonths()}
 function transferFigures(){const rows=transferData?.rows||[];const na=rows.reduce((a,r)=>a+num(r.na),0);const transfer=rows.reduce((a,r)=>a+num(r.transfer),0);return {na,transfer,combined:transfer}}
 function renderTotals(){const t=totals(),f=transferFigures(),bank=t.cash-f.transfer-f.na;
  $('card-cash').textContent=money(bank);
@@ -1501,10 +1523,58 @@ function renderTotals(){const t=totals(),f=transferFigures(),bank=t.cash-f.trans
  if($('bank-net'))$('bank-net').textContent=money(bank);
  window.remittanceBookSummaryPaint?.();
 } 
-// ชื่อผู้นำส่งเงินเปลี่ยนได้ตลอดเวลา แม้ข้อมูลการเงินของวันนั้นถูกล็อก
-function renderRows(){const senderSelect=$('sender-name');if(senderSelect){senderSelect.value=state.senderName||'';senderSelect.disabled=false;}const b=$('rows');b.innerHTML='';state.rows.forEach(r=>{const tr=document.createElement('tr');tr.dataset.id=r.id;tr.innerHTML=['book','receipt','description','cash','transfer'].map(k=>k==='description'?`<td class="description-cell"><div class="description-inputs"><input class="field" data-field="description" aria-label="รายการ ช่องที่ 1" type="text" value="${safe(r.description)}" ${lock()?'disabled':''}><input class="field" data-field="description2" aria-label="รายการ ช่องที่ 2" type="text" value="${safe(r.description2)}" ${lock()?'disabled':''}><span class="description-resize-handle" role="separator" tabindex="0" aria-orientation="vertical" aria-label="ดับเบิลคลิกหรือแตะค้างเพื่อปลดล็อกการปรับขนาดช่องรายการ" title="ดับเบิลคลิกเพื่อปลดล็อก แล้วลาก • มือถือแตะค้าง"></span></div></td>`:`<td><input class="field ${['cash','transfer'].includes(k)?'money':''}" data-field="${k}" aria-label="${{book:'เล่มที่',receipt:'เลขที่ใบเสร็จรับเงิน',cash:'เงินสด',transfer:'นำฝาก/โอน'}[k]}" inputmode="${['cash','transfer'].includes(k)?'decimal':'text'}" type="text" value="${['cash','transfer'].includes(k)&&String(r[k]??'').trim()?money(num(r[k])):safe(r[k])}" ${lock()?'disabled':''}></td>`).join('')+`<td class="remove"><div class="transfer-row-actions"><button type="button" class="insert-main" title="เพิ่มแถวด้านล่าง" aria-label="เพิ่มแถวด้านล่าง" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="delete" title="ลบรายการนี้" aria-label="ลบรายการนี้" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 4h4M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button></div></td>`;b.appendChild(tr)});queueMicrotask(()=>window.remittancePresencePaint?.());$('add').disabled=lock();$('reset').disabled=lock();$('copy-previous').disabled=lock();$('date').disabled=false;$('lock').disabled=selected>localDay();$('lock').textContent=lock()?'🔓 ปลดล็อกวันนี้':'🔒 ล็อกวันนี้';$('lock-banner').textContent='🔒 '+lockReason();$('lock-banner').classList.toggle('show',lock());renderTotals()}
+// วันหยุด: แสดงข้อมูลเดิมแบบข้อความเท่านั้น ไม่สร้างช่องที่แก้ไขได้
+function holidayTableView(tbodyId,rows,fields,addId){
+ const body=$(tbodyId),add=$(addId),action=add.closest('tr'),cell=add.closest('td');
+ const holiday=holidayDayLocked();
+ add.classList.toggle('holiday-hidden',holiday);add.disabled=lock();
+ let label=cell.querySelector('.holiday-table-message');
+ if(!holiday){label?.remove();action.classList.remove('holiday-hidden');return;}
+ let hasVisible=false;
+ const elements=Array.from(body.querySelectorAll('tr[data-id]'));
+ elements.forEach((tr,i)=>{
+  const r=rows[i]||{};
+  // Show transfer grouping totals even when their last row is an empty row.
+  const group=[...tr.querySelectorAll('.qr-output,.note-output')].some(x=>x.textContent.trim());
+  const content=fields.some(k=>String(r[k]??'').trim()!=='')||group;
+  tr.classList.toggle('holiday-hidden',!content);hasVisible=hasVisible||content;
+  // Remove the native date picker, resize handle and edit/delete actions.
+  tr.querySelectorAll('.calendar-wrap,.description-resize-handle,.transfer-row-actions').forEach(el=>el.remove());
+  tr.querySelectorAll('input').forEach(el=>{
+   const value=document.createElement('span');value.className='holiday-read-value';
+   value.textContent=el.value||'—';el.replaceWith(value);
+  });
+ });
+ if(!label){label=document.createElement('span');label.className='holiday-table-message';cell.append(label);}
+ label.textContent='วันหยุด — ปิดการบันทึกข้อมูล';
+ action.classList.toggle('holiday-hidden',hasVisible);
+}
+function holidaySenderView(senderSelect,holiday){
+ if(!senderSelect)return;
+ let text=senderSelect.parentElement.querySelector('.holiday-sender-value');
+ if(!text){text=document.createElement('span');text.className='holiday-sender-value';senderSelect.after(text);}
+ senderSelect.disabled=holiday;senderSelect.classList.toggle('holiday-hidden',holiday);
+ text.textContent=holiday?(senderSelect.value||'วันหยุด'):'';
+ text.classList.toggle('holiday-hidden',!holiday);
+}
+function holidayToolView(){
+ const holiday=holidayDayLocked(),wasHoliday=renderedHolidayMode;
+ const newlyLocked=holiday&&(!wasHoliday||renderedHolidayDay!==selected);
+ renderedHolidayDay=selected;renderedHolidayMode=holiday;renderedHolidayReason=holidayReason(selected);
+ document.body.classList.toggle('holiday-locked-day',holiday);
+ const cash=$('cash-count-open');if(cash&&(holiday||wasHoliday))cash.disabled=holiday;
+ if(holiday){
+  $('lock').disabled=true;$('lock').textContent='🔒 วันหยุด';
+  $('saved').textContent='วันหยุด • อ่านอย่างเดียว';$('transfer-saved').textContent='วันหยุด • อ่านอย่างเดียว';
+  $('unlock-modal').classList.remove('show');$('password').value='';
+  if(newlyLocked)window.resetCashCount?.();
+ }else if($('saved').textContent==='วันหยุด • อ่านอย่างเดียว'){
+  $('saved').textContent='บันทึกอัตโนมัติ';$('transfer-saved').textContent='บันทึกอัตโนมัติ';
+ }
+}
+function renderRows(){const senderSelect=$('sender-name');if(senderSelect){senderSelect.value=state.senderName||'';holidaySenderView(senderSelect,holidayDayLocked());}const b=$('rows');b.innerHTML='';state.rows.forEach(r=>{const tr=document.createElement('tr');tr.dataset.id=r.id;tr.innerHTML=['book','receipt','description','cash','transfer'].map(k=>k==='description'?`<td class="description-cell"><div class="description-inputs"><input class="field" data-field="description" aria-label="รายการ ช่องที่ 1" type="text" value="${safe(r.description)}" ${lock()?'disabled':''}><input class="field" data-field="description2" aria-label="รายการ ช่องที่ 2" type="text" value="${safe(r.description2)}" ${lock()?'disabled':''}><span class="description-resize-handle" role="separator" tabindex="0" aria-orientation="vertical" aria-label="ดับเบิลคลิกหรือแตะค้างเพื่อปลดล็อกการปรับขนาดช่องรายการ" title="ดับเบิลคลิกเพื่อปลดล็อก แล้วลาก • มือถือแตะค้าง"></span></div></td>`:`<td><input class="field ${['cash','transfer'].includes(k)?'money':''}" data-field="${k}" aria-label="${{book:'เล่มที่',receipt:'เลขที่ใบเสร็จรับเงิน',cash:'เงินสด',transfer:'นำฝาก/โอน'}[k]}" inputmode="${['cash','transfer'].includes(k)?'decimal':'text'}" type="text" value="${['cash','transfer'].includes(k)&&String(r[k]??'').trim()?money(num(r[k])):safe(r[k])}" ${lock()?'disabled':''}></td>`).join('')+`<td class="remove"><div class="transfer-row-actions"><button type="button" class="insert-main" title="เพิ่มแถวด้านล่าง" aria-label="เพิ่มแถวด้านล่าง" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="delete" title="ลบรายการนี้" aria-label="ลบรายการนี้" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 4h4M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button></div></td>`;b.appendChild(tr)});queueMicrotask(()=>window.remittancePresencePaint?.());$('add').disabled=lock();$('reset').disabled=lock();$('copy-previous').disabled=lock();$('date').disabled=false;$('lock').disabled=selected>localDay();$('lock').textContent=lock()?'🔓 ปลดล็อกวันนี้':'🔒 ล็อกวันนี้';$('lock-banner').textContent='🔒 '+lockReason();$('lock-banner').classList.toggle('show',lock());holidayTableView('rows',state.rows,['book','receipt','description','description2','cash','transfer'],'add');holidayToolView();renderTotals()}
 function select(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const d=new Date(date+'T12:00:00');if(isNaN(d)||d.getFullYear()!==Number(date.slice(0,4))||d.getMonth()+1!==Number(date.slice(5,7)))return;if(selected!==date)window.resetCashCount?.(date);selected=date;state=store[selected]&&Array.isArray(store[selected].rows)?store[selected]:blank();$('date').value=selected;$('date-thai').textContent=`${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()+543}`;$('year').value=year();renderRows();renderMonths();window.remittanceDescriptionSetForDay?.(selected,state.descriptionLeft);window.remittancePresenceDayChanged?.(selected);if(window.cloudReadyForDayPull?.())window.cloudPullOnDayChange?.()}
-document.addEventListener('remittance-description-ratio-change',e=>{if(e.detail?.date!==selected)return;state.descriptionLeft=e.detail.ratio;persist();});
+document.addEventListener('remittance-description-ratio-change',e=>{if(holidayDayLocked()||e.detail?.date!==selected)return;state.descriptionLeft=e.detail.ratio;persist();});
 function hasDayData(date){
  const data=store[date];
  return !!(data && Array.isArray(data.rows) && (data.locked || data.rows.some(r=>[r.book,r.receipt,r.description,r.description2,r.cash,r.transfer].some(v=>String(v??'').trim()!==''))));
@@ -1523,7 +1593,7 @@ function renderMonths(){
   el.appendChild(b);
   if(i===month()){
    const box=document.createElement('div');box.className='day-panel';
-   const legend=document.createElement('div');legend.className='day-legend';legend.textContent='เลือกวันที่ • จุดเขียว = มีข้อมูล • ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • ทุกวันกรอกได้';box.appendChild(legend);
+   const legend=document.createElement('div');legend.className='day-legend';legend.textContent='เลือกวันที่ • จุดเขียว = มีข้อมูล • ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • วันหยุดกรอกไม่ได้';box.appendChild(legend);
    const grid=document.createElement('div');grid.className='day-grid';grid.setAttribute('aria-label','ปฏิทินเดือน'+MONTHS[i]+' เริ่มวันอาทิตย์ สิ้นสุดวันเสาร์');
    for(const weekday of ['อา','จ','อ','พ','พฤ','ศ','ส']){
     const head=document.createElement('span');head.className='day-weekday';head.textContent=weekday;grid.appendChild(head);
@@ -1550,7 +1620,7 @@ function renderMonths(){
 }
 $('date').onchange=e=>select(e.target.value);$('year').onchange=e=>{const y=Number(e.target.value);if(!Number.isInteger(y)||y<2400||y>2900){e.target.value=year();return}const max=new Date(y-543,month()+1,0).getDate();select(`${y-543}-${pad(month()+1)}-${pad(Math.min(Number(selected.slice(8)),max))}`)};
 for(const [id,diff] of [['prev-year',-1],['next-year',1]])$(id).onclick=()=>{const y=year()+diff;if(y<2400||y>2900)return;const max=new Date(y-543,month()+1,0).getDate();select(`${y-543}-${pad(month()+1)}-${pad(Math.min(Number(selected.slice(8)),max))}`)};
-$('sender-name').addEventListener('change',e=>{const permitted=['นายณรงค์ศักดิ์  เชื้อบุญมี','นางสาวณัฐนันท์  นวลจันทร์เพ็ญ','นางสาวเกวลิน  ยวนแห่ว'];state.senderName=permitted.includes(e.target.value)?e.target.value:'';persist();});
+$('sender-name').addEventListener('change',e=>{if(holidayDayLocked())return;const permitted=['นายณรงค์ศักดิ์  เชื้อบุญมี','นางสาวณัฐนันท์  นวลจันทร์เพ็ญ','นางสาวเกวลิน  ยวนแห่ว'];state.senderName=permitted.includes(e.target.value)?e.target.value:'';persist();});
 $('rows').addEventListener('input',e=>{if(lock()||!e.target.matches('input'))return;const r=state.rows.find(x=>x.id===e.target.closest('tr').dataset.id);if(!r)return;let v=e.target.value;if(['cash','transfer'].includes(e.target.dataset.field)){v=v.replace(/[^\d.,]/g,'').replace(/,/g,'');e.target.value=v}r[e.target.dataset.field]=v;renderTotals();persist()});
 $('rows').addEventListener('focusout',e=>{if(e.target.matches('input.money')&&e.target.value.trim())e.target.value=money(num(e.target.value))});$('rows').addEventListener('focusin',e=>{if(e.target.matches('input.money')){e.target.value=e.target.value.replace(/,/g,'');e.target.select()}});
 $('rows').addEventListener('click',e=>{
@@ -1642,13 +1712,14 @@ $('reset').onclick=()=>{
   });
 };
 $('lock').onclick=()=>{
- if(selected>localDay())return;
+ if(holidayDayLocked()||selected>localDay())return;
  if(lock()){$('password').value='';$('pw-error').textContent='';$('unlock-modal').classList.add('show');$('password').focus();}
  else{state.locked=true;state.unlockUntil=0;persist();renderRows();}
 };
 $('cancel-unlock').onclick=()=>$('unlock-modal').classList.remove('show');
 $('unlock-form').onsubmit=e=>{
  e.preventDefault();
+ if(holidayDayLocked()){ $('unlock-modal').classList.remove('show');$('password').value='';return; }
  if($('password').value==='1234'){
   state.locked=false;
    if(selected===localDay()){
@@ -1704,6 +1775,7 @@ function loadTransfer(){
  renderTransfers();
 }
 function saveTransfer(){
+ if(holidayDayLocked(activeTransferSlot)||holidayDayLocked())return;
  transferStore[activeTransferSlot]=transferData;
  try{localStorage.setItem(TRANSFER_KEY,JSON.stringify(transferStore));$('transfer-saved').textContent='กำลังบันทึกออนไลน์…'}catch(e){$('transfer-saved').textContent='บันทึกในเครื่องไม่สำเร็จ'}
  window.cloudQueue?.(activeTransferSlot,'transfer_data',transferData);
@@ -1733,7 +1805,7 @@ for(const tr of cells){tr.querySelector('.qr-output').textContent='';tr.querySel
 transferData.rows.forEach((r,i)=>{if(i>0&&r.date&&cells[i])cells[i].classList.add('new-date-group')});
 for(const g of calcTransferGroups()){const tr=cells[g.indices[g.indices.length-1]];if(tr){tr.querySelector('.qr-output').textContent=money(g.na);tr.querySelector('.note-output').textContent=thaiDate(g.date)}}
 }
-function renderTransfers(){const body=$('transfer-rows');body.innerHTML='';for(const r of transferData.rows){const tr=document.createElement('tr');tr.dataset.id=r.id;tr.innerHTML=`<td><div class="thai-date-control"><input class="field thai-date-display" type="text" readonly tabindex="-1" aria-label="วันที่แบบไทย" value="${thaiDate(r.date)}"><span class="calendar-wrap" title="เลือกวันที่"><span aria-hidden="true">▦</span><input class="date-picker-native" data-field="date" aria-label="เลือกวันเดือนปี" type="date" value="${safe(r.date)}" ${lock()?'disabled':''}></span></div></td><td><input class="field" data-field="receipt" aria-label="ใบเสร็จเล่มที่/เลขที่" type="text" value="${safe(r.receipt)}" ${lock()?'disabled':''}></td><td><input class="field money" data-field="na" aria-label="จำนวน N/A" inputmode="decimal" value="${String(r.na??'').trim()?money(num(r.na)):''}" ${lock()?'disabled':''}></td><td><input class="field money" data-field="transfer" aria-label="จำนวนเงินโอน" inputmode="decimal" value="${String(r.transfer??'').trim()?money(num(r.transfer)):''}" ${lock()?'disabled':''}></td><td><span class="qr-output"></span></td><td><span class="note-output"></span></td><td class="remove"><div class="transfer-row-actions"><button type="button" class="insert-transfer" title="แทรกแถวด้านล่าง" aria-label="แทรกแถวด้านล่าง" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="delete" title="ลบรายการนี้" aria-label="ลบรายการนี้" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 4h4M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button></div></td>`;body.append(tr)}$('add-transfer').disabled=lock();recalcTransfers();queueMicrotask(()=>window.remittancePresencePaint?.())}
+function renderTransfers(){const body=$('transfer-rows');body.innerHTML='';for(const r of transferData.rows){const tr=document.createElement('tr');tr.dataset.id=r.id;tr.innerHTML=`<td><div class="thai-date-control"><input class="field thai-date-display" type="text" readonly tabindex="-1" aria-label="วันที่แบบไทย" value="${thaiDate(r.date)}"><span class="calendar-wrap" title="เลือกวันที่"><span aria-hidden="true">▦</span><input class="date-picker-native" data-field="date" aria-label="เลือกวันเดือนปี" type="date" value="${safe(r.date)}" ${lock()?'disabled':''}></span></div></td><td><input class="field" data-field="receipt" aria-label="ใบเสร็จเล่มที่/เลขที่" type="text" value="${safe(r.receipt)}" ${lock()?'disabled':''}></td><td><input class="field money" data-field="na" aria-label="จำนวน N/A" inputmode="decimal" value="${String(r.na??'').trim()?money(num(r.na)):''}" ${lock()?'disabled':''}></td><td><input class="field money" data-field="transfer" aria-label="จำนวนเงินโอน" inputmode="decimal" value="${String(r.transfer??'').trim()?money(num(r.transfer)):''}" ${lock()?'disabled':''}></td><td><span class="qr-output"></span></td><td><span class="note-output"></span></td><td class="remove"><div class="transfer-row-actions"><button type="button" class="insert-transfer" title="แทรกแถวด้านล่าง" aria-label="แทรกแถวด้านล่าง" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="delete" title="ลบรายการนี้" aria-label="ลบรายการนี้" ${lock()?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 4h4M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button></div></td>`;body.append(tr)}$('add-transfer').disabled=lock();recalcTransfers();holidayTableView('transfer-rows',transferData.rows,['date','receipt','na','transfer'],'add-transfer');queueMicrotask(()=>window.remittancePresencePaint?.())}
 $('transfer-rows').addEventListener('input',e=>{const el=e.target;if(lock()||!el.matches('input'))return;const r=transferData.rows.find(v=>v.id===el.closest('tr').dataset.id);if(!r)return;const k=el.dataset.field;let v=el.value;if(k==='date')return; /* วันที่จัดการใน change */if(k==='na'||k==='transfer'){v=v.replace(/[^\d.,]/g,'').replace(/,/g,'');el.value=v}if(!r.date&&!r.entryDay&&['receipt','na','transfer'].includes(k)&&String(v).trim())r.entryDay=selected;if(k==='receipt'&&findDuplicate(v,r.id)){el.classList.add('invalid');$('duplicate-notice').textContent='⚠ เลขที่ใบเสร็จนี้มีอยู่แล้วในวันนี้ กรุณาตรวจสอบก่อนบันทึก';return}el.classList.remove('invalid');$('duplicate-notice').textContent='';r[k]=v;recalcTransfers();saveTransfer()});
 $('transfer-rows').addEventListener('change',e=>{if(!e.target.matches('input[data-field="date"]')||lock())return;const el=e.target,r=transferData.rows.find(v=>v.id===el.closest('tr').dataset.id);if(r){r.date=el.value;el.closest('td').querySelector('.thai-date-display').value=thaiDate(el.value);recalcTransfers();saveTransfer()}});
 $('transfer-rows').addEventListener('focusout',e=>{const el=e.target;if(el.matches('input[data-field="receipt"]')&&el.classList.contains('invalid')){const r=transferData.rows.find(v=>v.id===el.closest('tr').dataset.id);el.value=r?.receipt||'';el.classList.remove('invalid')}if(el.matches('input.money')&&el.value.trim())el.value=money(num(el.value))});
@@ -2194,7 +2266,7 @@ window.addEventListener('beforeprint',preparePrint);
  };
  setRatio(readDayRatio(dateInput?.value));
  let dragging=null, pending=null, armed=null, expiry=null;
- const locked=()=>!document.body.classList.contains('cloud-ready')||Boolean(document.querySelector('.description-inputs .field:disabled'));
+ const locked=()=>window.remittanceHolidayLocked?.()||!document.body.classList.contains('cloud-ready')||Boolean(document.querySelector('.description-inputs .field:disabled'));
  function disarm(){clearTimeout(expiry);armed=null;document.body.classList.remove('description-resize-unlocked');}
  function arm(handle){if(locked())return;disarm();armed=handle;document.body.classList.add('description-resize-unlocked');expiry=setTimeout(disarm,5000);}
  function begin(e,handle){if(locked())return;const area=handle.closest('.description-inputs');if(!area)return;clearTimeout(expiry);dragging={id:e.pointerId,area,handle,day:dateInput.value,start:percent};document.body.classList.add('description-resizing');try{handle.setPointerCapture(e.pointerId)}catch(_){};}
@@ -2554,18 +2626,18 @@ const live=l=>l&&Number(l.until)>Date.now();
 const lockId=(i,j)=>i+'_'+j;
 const qtyOf=(v,i)=>i===2?v.totalQty:v.sets[i].qty;
 function context(){return {u:owner,d:sharedDay,e:epoch};}
-function tx(fn,c=context(),cleanup=false){if(!c.u||uid()!==c.u||(!cleanup&&(!loaded||!connected||c.e!==epoch||sharedDay!==day())))return Promise.resolve(false);return ref().transaction(raw=>{if(!raw||raw.day!==c.d)return;const v=normal(raw);for(const k of Object.keys(v.locks))if(!live(v.locks[k]))delete v.locks[k];return fn(v)?v:undefined},undefined,false).then(r=>r.committed).catch(e=>{console.error(e);status('บันทึกไม่สำเร็จ — ตรวจสอบการเชื่อมต่อ');return false});}
+function tx(fn,c=context(),cleanup=false){if(!c.u||uid()!==c.u||(!cleanup&&window.remittanceHolidayLocked?.(c.d))||(!cleanup&&(!loaded||!connected||c.e!==epoch||sharedDay!==day())))return Promise.resolve(false);return ref().transaction(raw=>{if(!raw||raw.day!==c.d)return;const v=normal(raw);for(const k of Object.keys(v.locks))if(!live(v.locks[k]))delete v.locks[k];return fn(v)?v:undefined},undefined,false).then(r=>r.committed).catch(e=>{console.error(e);status('บันทึกไม่สำเร็จ — ตรวจสอบการเชื่อมต่อ');return false});}
 function enqueue(fn){const task=queue.catch(()=>{}).then(fn);queue=task.catch(()=>{});return task;}
 function sync(){if(!data)data=fresh(day());}
 function mergePending(){if(!remote)return;data=normal(remote);for(const [k,p] of pending){if(p.e!==epoch)continue;const [i,j]=k.split('_').map(Number);qtyOf(data,i)[j]=p.n;}}
-function paintRemote(){if(!dlg.open||!data)return;const ready=loaded&&connected&&sharedDay===day();for(let i=0;i<3;i++){const panel=$('cc-panels').children[i];if(!panel)continue;const ids=i===2?data.sets.flatMap(x=>x.books):data.sets[i].books;panel.querySelector('.cc-selected').textContent=i===2?'คงเหลือนำฝากธนาคาร':(ids.map(b=>'เล่ม '+b).join(', ')||'ยังไม่ได้เลือกเล่ม');panel.querySelector('.cc-picker-bar span').textContent=i===2?'ยอดจากตารางหลักโดยอัตโนมัติ':'เลือกแล้ว '+ids.length+' เล่ม';panel.querySelectorAll('button').forEach(b=>b.disabled=!ready);panel.querySelectorAll('input[data-cc-column]').forEach((el,j)=>{const l=data.locks[lockId(i,j)],busy=live(l)&&l.token!==token,mine=active?.el===el&&active.granted&&live(l)&&l.token===token;el.readOnly=!ready||!mine;el.classList.toggle('cc-remote',!!busy);el.title=busy?(l.name||'ผู้ใช้อื่น')+' กำลังกรอก':'คลิกเพื่อกรอก';const note=el.parentElement.querySelector('.cc-lock-note');if(note)note.textContent=busy?(l.name||'ผู้ใช้อื่น')+' กำลังกรอก':'';if(active?.el!==el||!mine)el.value=qtyOf(data,i)[j]||'';});}update();}
+function paintRemote(){if(!dlg.open||!data)return;const ready=!window.remittanceHolidayLocked?.(day())&&loaded&&connected&&sharedDay===day();for(let i=0;i<3;i++){const panel=$('cc-panels').children[i];if(!panel)continue;const ids=i===2?data.sets.flatMap(x=>x.books):data.sets[i].books;panel.querySelector('.cc-selected').textContent=i===2?'คงเหลือนำฝากธนาคาร':(ids.map(b=>'เล่ม '+b).join(', ')||'ยังไม่ได้เลือกเล่ม');panel.querySelector('.cc-picker-bar span').textContent=i===2?'ยอดจากตารางหลักโดยอัตโนมัติ':'เลือกแล้ว '+ids.length+' เล่ม';panel.querySelectorAll('button').forEach(b=>b.disabled=!ready);panel.querySelectorAll('input[data-cc-column]').forEach((el,j)=>{const l=data.locks[lockId(i,j)],busy=live(l)&&l.token!==token,mine=active?.el===el&&active.granted&&live(l)&&l.token===token;el.readOnly=!ready||!mine;el.classList.toggle('cc-remote',!!busy);el.title=busy?(l.name||'ผู้ใช้อื่น')+' กำลังกรอก':'คลิกเพื่อกรอก';const note=el.parentElement.querySelector('.cc-lock-note');if(note)note.textContent=busy?(l.name||'ผู้ใช้อื่น')+' กำลังกรอก':'';if(active?.el!==el||!mine)el.value=qtyOf(data,i)[j]||'';});}update();}
 function receive(snap){const v=snap.val();if(!v)return;sharedDay=v.day;remote=normal(v);mergePending();if(!loaded)return;if(sharedDay!==day()){release();pending.clear();mergePending();if(bookDialog.open)bookDialog.close();status('ชุดส่วนกลางเป็นวันที่ '+sharedDay+' — ปิดแล้วเลือกวันเดียวกันเพื่อแก้ไข');paintRemote();return;}paintRemote();if(bookDialog.open){const other=data.sets[1-bookPickerIndex]?.books||[];bookDraft=bookDraft.filter(b=>!other.includes(b));paintBookPicker();}status(connected?(pending.size?'กำลังบันทึกออนไลน์…':'● ออนไลน์ • ทุกคนเห็นข้อมูลเดียวกัน'):'ขาดการเชื่อมต่อ — หยุดกรอกชั่วคราว');}
 function release(){const old=active;active=null;if(!old)return;old.el.readOnly=true;const c=old.c;enqueue(()=>tx(v=>{const k=lockId(old.i,old.j);if(v.locks[k]?.token!==token)return false;delete v.locks[k];return true},c,true));}
-async function acquire(el,i,j){if(active?.el===el||!connected||sharedDay!==day())return;release();const c=context(),a={el,i,j,c,granted:false};active=a;el.readOnly=true;const ok=await enqueue(()=>tx(v=>{const k=lockId(i,j),l=v.locks[k];if(live(l)&&l.token!==token)return false;v.locks[k]={token,uid:c.u,name:labelUser(),until:Date.now()+leaseMs};return true},c));if(active!==a||document.activeElement!==el||c.e!==epoch){if(ok)enqueue(()=>tx(v=>{const k=lockId(i,j);if(v.locks[k]?.token!==token)return false;delete v.locks[k];return true},c,true));return;}if(ok){a.granted=true;el.readOnly=false;el.select();}else{active=null;el.blur();status('ช่องนี้กำลังถูกใช้งาน หรือเชื่อมต่อไม่ได้');}}
-function writeQty(el,i,j){if(el.readOnly||active?.el!==el||!connected)return;const n=Math.max(0,Math.min(100000000,Math.floor(Number(el.value)||0))),c=context(),k=lockId(i,j),p={n,e:c.e,id:++sequence};pending.set(k,p);qtyOf(data,i)[j]=n;update();status('กำลังบันทึกออนไลน์…');enqueue(async()=>{if(pending.get(k)!==p)return;const ok=await tx(v=>{const l=v.locks[k];if(!live(l)||l.token!==token)return false;qtyOf(v,i)[j]=n;l.until=Date.now()+leaseMs;return true},c,true);if(c.e!==epoch)return;if(pending.get(k)===p){pending.delete(k);if(ok&&remote)qtyOf(remote,i)[j]=n;}mergePending();paintRemote();if(!ok){status('ไม่ได้บันทึก — ตรวจสอบการเชื่อมต่อหรือเลือกช่องใหม่');el.readOnly=true;}else status(pending.size?'กำลังบันทึกออนไลน์…':'● ออนไลน์ • ทุกคนเห็นข้อมูลเดียวกัน');});}
+async function acquire(el,i,j){if(window.remittanceHolidayLocked?.(day())||active?.el===el||!connected||sharedDay!==day())return;release();const c=context(),a={el,i,j,c,granted:false};active=a;el.readOnly=true;const ok=await enqueue(()=>tx(v=>{const k=lockId(i,j),l=v.locks[k];if(live(l)&&l.token!==token)return false;v.locks[k]={token,uid:c.u,name:labelUser(),until:Date.now()+leaseMs};return true},c));if(active!==a||document.activeElement!==el||c.e!==epoch){if(ok)enqueue(()=>tx(v=>{const k=lockId(i,j);if(v.locks[k]?.token!==token)return false;delete v.locks[k];return true},c,true));return;}if(ok){a.granted=true;el.readOnly=false;el.select();}else{active=null;el.blur();status('ช่องนี้กำลังถูกใช้งาน หรือเชื่อมต่อไม่ได้');}}
+function writeQty(el,i,j){if(window.remittanceHolidayLocked?.(day())||el.readOnly||active?.el!==el||!connected)return;const n=Math.max(0,Math.min(100000000,Math.floor(Number(el.value)||0))),c=context(),k=lockId(i,j),p={n,e:c.e,id:++sequence};pending.set(k,p);qtyOf(data,i)[j]=n;update();status('กำลังบันทึกออนไลน์…');enqueue(async()=>{if(pending.get(k)!==p||window.remittanceHolidayLocked?.(c.d))return;const ok=await tx(v=>{if(window.remittanceHolidayLocked?.(c.d))return false;const l=v.locks[k];if(!live(l)||l.token!==token)return false;qtyOf(v,i)[j]=n;l.until=Date.now()+leaseMs;return true},c,true);if(c.e!==epoch)return;if(pending.get(k)===p){pending.delete(k);if(ok&&remote)qtyOf(remote,i)[j]=n;}mergePending();paintRemote();if(!ok){status('ไม่ได้บันทึก — ตรวจสอบการเชื่อมต่อหรือเลือกช่องใหม่');el.readOnly=true;}else status(pending.size?'กำลังบันทึกออนไลน์…':'● ออนไลน์ • ทุกคนเห็นข้อมูลเดียวกัน');});}
 function reset(){release();if(listener){ref().off('value',listener);listener=null;}if(connectionListener){fbDb.ref('.info/connected').off('value',connectionListener);connectionListener=null;}epoch++;loaded=false;connected=false;pending.clear();data=null;remote=null;owner=null;sharedDay=null;if($('cc-book-dialog').open)$('cc-book-dialog').close();if(dlg.open)dlg.close();}
 window.resetCashCount=reset;
-async function openCash(){const u=uid();if(!u){alert('กรุณาเข้าสู่ระบบก่อนนับเงิน');return}if(loaded){await queue.catch(()=>{});reset();}const d=day(),t=++epoch;$('cash-count-open').disabled=true;try{await queue.catch(()=>{});if(t!==epoch||uid()!==u||day()!==d)return;const r=ref();owner=u;const snap=await new Promise((resolve,reject)=>{listener=s=>{resolve(s);if(t===epoch)receive(s)};r.on('value',listener,reject)});if(t!==epoch)return;let v=snap.val();if(v&&v.day!==d){if(!confirm('ข้อมูลนับเงินส่วนกลางยังเป็นวันที่ '+v.day+'\nเริ่มชุดใหม่สำหรับวันที่ '+d+' หรือไม่? ข้อมูลนับเงินเดิมของทุกคนจะถูกล้าง')){reset();return;}const oldDay=v.day;const result=await r.transaction(raw=>{if(raw?.day!==oldDay||Object.values(raw?.locks||{}).some(live))return;return fresh(d)},undefined,false);if(!result.committed){alert('มีผู้ใช้อื่นกำลังกรอกหรือเปลี่ยนชุดข้อมูล กรุณาลองใหม่');reset();return;}v=result.snapshot.val();}else if(!v){const result=await r.transaction(raw=>raw||fresh(d),undefined,false);v=result.snapshot.val();}if(t!==epoch||uid()!==u||day()!==d||v?.day!==d){reset();return;}sharedDay=d;remote=normal(v);data=normal(v);loaded=true;dlg.showModal();refresh();connectionListener=s=>{if(t!==epoch)return;connected=s.val()===true;if(!connected)release();paintRemote();status(connected?'● ออนไลน์ • ทุกคนเห็นข้อมูลเดียวกัน':'ขาดการเชื่อมต่อ — หยุดกรอกชั่วคราว');};fbDb.ref('.info/connected').on('value',connectionListener);}catch(e){console.error(e);reset();alert('ไม่สามารถโหลดข้อมูลนับเงินออนไลน์ได้ กรุณาตรวจสอบสิทธิ์ Firebase และการเชื่อมต่อ');}finally{$('cash-count-open').disabled=false;}}
+async function openCash(){if(window.remittanceHolidayLocked?.(day()))return;const u=uid();if(!u){alert('กรุณาเข้าสู่ระบบก่อนนับเงิน');return}if(loaded){await queue.catch(()=>{});reset();}const d=day(),t=++epoch;$('cash-count-open').disabled=true;try{await queue.catch(()=>{});if(t!==epoch||uid()!==u||day()!==d||window.remittanceHolidayLocked?.(d))return;const r=ref();owner=u;const snap=await new Promise((resolve,reject)=>{listener=s=>{resolve(s);if(t===epoch)receive(s)};r.on('value',listener,reject)});if(t!==epoch||window.remittanceHolidayLocked?.(d)){reset();return;}let v=snap.val();if(v&&v.day!==d){if(!confirm('ข้อมูลนับเงินส่วนกลางยังเป็นวันที่ '+v.day+'\nเริ่มชุดใหม่สำหรับวันที่ '+d+' หรือไม่? ข้อมูลนับเงินเดิมของทุกคนจะถูกล้าง')){reset();return;}const oldDay=v.day;const result=await r.transaction(raw=>{if(window.remittanceHolidayLocked?.(d)||raw?.day!==oldDay||Object.values(raw?.locks||{}).some(live))return;return fresh(d)},undefined,false);if(!result.committed){alert('มีผู้ใช้อื่นกำลังกรอกหรือเปลี่ยนชุดข้อมูล กรุณาลองใหม่');reset();return;}v=result.snapshot.val();}else if(!v){const result=await r.transaction(raw=>window.remittanceHolidayLocked?.(d)?undefined:raw||fresh(d),undefined,false);v=result.snapshot.val();}if(t!==epoch||uid()!==u||day()!==d||v?.day!==d||window.remittanceHolidayLocked?.(d)){reset();return;}sharedDay=d;remote=normal(v);data=normal(v);loaded=true;dlg.showModal();refresh();connectionListener=s=>{if(t!==epoch)return;connected=s.val()===true;if(!connected)release();paintRemote();status(connected?'● ออนไลน์ • ทุกคนเห็นข้อมูลเดียวกัน':'ขาดการเชื่อมต่อ — หยุดกรอกชั่วคราว');};fbDb.ref('.info/connected').on('value',connectionListener);}catch(e){console.error(e);reset();alert('ไม่สามารถโหลดข้อมูลนับเงินออนไลน์ได้ กรุณาตรวจสอบสิทธิ์ Firebase และการเชื่อมต่อ');}finally{$('cash-count-open').disabled=!!window.remittanceHolidayLocked?.();}}
 
 function books(){return [...(window.cashCountBooks||[])].sort((a,b)=>String(a.book).localeCompare(String(b.book),'th',{numeric:true}))}function line(parent,label,id){let r=document.createElement('div');r.className='cc-line';let l=document.createElement('span');l.textContent=label;let v=document.createElement('strong');v.id=id;r.append(l,v);parent.append(r)}
 function refresh(){sync();if(!dlg.open)return;let panels=$('cc-panels');panels.replaceChildren();for(let i=0;i<3;i++){let panel=document.createElement('section');panel.className='cc-panel';let title=document.createElement('h3');title.textContent=i===2?'ยอดรวมทั้งหมด':'การเงิน '+(i+1);panel.append(title);let pick=document.createElement('div');pick.className='cc-picker cc-compact-picker';let ids=i===2?[...data.sets[0].books,...data.sets[1].books]:data.sets[i].books;let desc=document.createElement('div');desc.className='cc-selected';let names=books().filter(b=>ids.includes(b.book)).map(b=>'เล่ม '+b.book);desc.textContent=i===2?'คงเหลือนำฝากธนาคาร':(names.join(', ')||'ยังไม่ได้เลือกเล่ม');pick.append(desc);let bar=document.createElement('div');bar.className='cc-picker-bar';let count=document.createElement('span');count.textContent=i===2?'ยอดจากตารางหลักโดยอัตโนมัติ':'เลือกแล้ว '+ids.length+' เล่ม';bar.append(count);if(i<2){let btn=document.createElement('button');btn.type='button';btn.textContent='เลือกเล่ม';btn.onclick=()=>openBookPicker(i);bar.append(btn)}pick.append(bar);panel.append(pick);let table=document.createElement('table');table.className='cc-table';table.innerHTML='<thead><tr><th>ชนิดเงิน</th><th>จำนวน</th><th>รวมเงิน</th></tr></thead>';let tbody=document.createElement('tbody');den.forEach((d,j)=>{let tr=document.createElement('tr');let a=document.createElement('td');a.textContent=fmt(d);let b=document.createElement('td');let qty=i===2?data.totalQty:data.sets[i].qty;let input=document.createElement('input');input.type='number';input.dataset.ccColumn='qty';input.min='0';input.step='1';input.inputMode='numeric';input.value=qty[j]||'';input.placeholder='';input.setAttribute('aria-label',(i===2?'ยอดรวมทั้งหมด':'การเงิน '+(i+1))+' จำนวนเงินชนิด '+d);input.readOnly=true;input.onfocus=()=>acquire(input,i,j);input.oninput=()=>writeQty(input,i,j);input.onblur=()=>{if(active?.el===input)release();input.value=qtyOf(data||fresh(day()),i)[j]||''};b.append(input);let note=document.createElement('small');note.className='cc-lock-note';b.append(note);let c=document.createElement('td');c.id='cc-v-'+i+'-'+j;tr.append(a,b,c);tbody.append(tr)});table.append(tbody);panel.append(table);let results=document.createElement('div');results.className='cc-results';line(results,'ยอดรวม','cc-target-'+i);line(results,'ยอดนับเงิน','cc-count-'+i);line(results,'ผลต่าง','cc-diff-'+i);panel.append(results);let clear=document.createElement('button');clear.type='button';clear.className='cc-clear-one';clear.textContent='ล้างข้อมูล';clear.setAttribute('aria-label','ล้างข้อมูลนับเงิน '+title.textContent);clear.onclick=async()=>{if(!confirm((i<2?'ล้างเลขเล่มที่เลือกและจำนวนเงินของ ':'ล้างจำนวนเงินของ ')+title.textContent+' สำหรับผู้ใช้ทุกคน?'))return;release();const ok=await enqueue(()=>tx(v=>{if(Object.entries(v.locks).some(([k,l])=>k.startsWith(i+'_')&&live(l)&&l.token!==token))return false;qtyOf(v,i).fill(0);if(i<2)v.sets[i].books=[];return true}));if(!ok)alert('ล้างไม่ได้: มีผู้ใช้อื่นกำลังกรอก หรือเชื่อมต่อไม่ได้');};panel.append(clear);panels.append(panel)}paintRemote()}
