@@ -1297,8 +1297,12 @@ let transferData=null,activeTransferSlot='';
 window.remittanceBookSummaryData=()=>({day:selected,rows:activeTransferSlot===selected?(transferData?.rows||[]):[],mainRows:state?.rows||[]});
 let store={};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'&&!Array.isArray(v))store=v}catch(e){}
 const now=new Date();let selected=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;let state;
-// วันหยุดราชการไทยปี 2569 (ค.ศ. 2026) อ้างอิงปฏิทินราชการ; วันหยุดเฉพาะ กทม. ไม่รวมในปฏิทินทั่วประเทศ
-// ปีอื่น ๆ ยังไม่ยืนยันวันหยุดราชการทุกวัน จึงตรวจสอบวันเสาร์/อาทิตย์เท่านั้น
+// วันหยุดราชการไทย 2569–2570 (2026–2027); ไม่รวมวันหยุดเฉพาะพื้นที่หรือเฉพาะธนาคาร
+// 2570: ปฏิทินราชการล่วงหน้า ณ 1 ม.ค. 2570; อ้างอิงปฏิทิน ม.อ. และ มรภ.นครราชสีมา
+// https://hr.psu.ac.th/component/sppagebuilder/?id=169&view=page
+// https://iao.nrru.ac.th/th/subabouts/94
+// วันพืชมงคล 10 พ.ค. และชดเชยอาสาฬหบูชา 20 ก.ค. รอประกาศยืนยัน; วันหยุดพิเศษเพิ่มใน SPECIAL_HOLIDAYS เมื่อประกาศ
+// ปีอื่น ๆ ที่ไม่มีชุดข้อมูล ตรวจสอบวันเสาร์/อาทิตย์เท่านั้น
 const GOV_HOLIDAYS={
  '2026-01-01':'วันขึ้นปีใหม่','2026-01-02':'วันหยุดเพิ่มเติมปีใหม่',
  '2026-03-03':'วันมาฆบูชา','2026-04-06':'วันจักรี',
@@ -1309,16 +1313,150 @@ const GOV_HOLIDAYS={
  '2026-07-29':'วันอาสาฬหบูชา','2026-07-30':'วันเข้าพรรษา',
  '2026-08-12':'วันแม่แห่งชาติ','2026-10-13':'วันนวมินทรมหาราช',
  '2026-10-23':'วันปิยมหาราช','2026-12-05':'วันพ่อแห่งชาติ','2026-12-07':'วันหยุดชดเชยวันพ่อแห่งชาติ',
- '2026-12-10':'วันรัฐธรรมนูญ','2026-12-31':'วันสิ้นปี'
+ '2026-12-10':'วันรัฐธรรมนูญ','2026-12-31':'วันสิ้นปี',
+ // ปฏิทินราชการ พ.ศ. 2570 (เบื้องต้น)
+ '2027-01-01':'วันขึ้นปีใหม่',
+ '2027-02-21':'วันมาฆบูชา',
+ '2027-02-22':'วันหยุดชดเชยวันมาฆบูชา',
+ '2027-04-06':'วันจักรี',
+ '2027-04-13':'วันสงกรานต์',
+ '2027-04-14':'วันสงกรานต์',
+ '2027-04-15':'วันสงกรานต์',
+ '2027-05-04':'วันฉัตรมงคล',
+ '2027-05-10':'วันพืชมงคล (รอยืนยัน)',
+ '2027-05-20':'วันวิสาขบูชา',
+ '2027-06-03':'วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา',
+ '2027-07-18':'วันอาสาฬหบูชา',
+ '2027-07-19':'วันเข้าพรรษา',
+ '2027-07-20':'วันหยุดชดเชยวันอาสาฬหบูชา (รอยืนยัน)',
+ '2027-07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',
+ '2027-08-12':'วันแม่แห่งชาติ',
+ '2027-10-13':'วันนวมินทรมหาราช',
+ '2027-10-23':'วันปิยมหาราช',
+ '2027-10-25':'วันหยุดชดเชยวันปิยมหาราช',
+ '2027-12-05':'วันพ่อแห่งชาติ',
+ '2027-12-06':'วันหยุดชดเชยวันพ่อแห่งชาติ',
+ '2027-12-10':'วันรัฐธรรมนูญ',
+ '2027-12-31':'วันสิ้นปี'
 };
 // วันหยุดพิเศษที่กำหนดสำหรับระบบใบสรุปการนำส่งเงิน
 const SPECIAL_HOLIDAYS={
  '2026-12-16':'วันหยุดพิเศษ'
 };
-const holidayReason=date=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';const dt=new Date(date+'T12:00:00');if(!Number.isFinite(dt.getTime()))return '';const dow=dt.getDay();return SPECIAL_HOLIDAYS[date]||GOV_HOLIDAYS[date]||(dow===0?'วันอาทิตย์':dow===6?'วันเสาร์':'')};
+// AUTO-HOLIDAY-SYNC v1.0 — ใส่ URL ของ GAS Web app ที่ลงท้าย /exec เท่านั้น
+// ส่ง URL ให้ผู้พัฒนาเชื่อมต่อได้; หากว่างจะใช้ปฏิทินสำรองโดยไม่เรียกเครือข่าย
+const HOLIDAY_API_URL='https://script.google.com/macros/s/AKfycbwJsWWMrslujsoTGejE7n5nt726luG_jEO3xtY_pQ0qiLmtJK_y_rxOy7USA2igeFtk/exec';
+const HOLIDAY_CACHE_KEY='nktcph-holidays-v1';
+const HOLIDAY_SYNC_INTERVAL=15*60*1000;
+const HOLIDAY_WEB_FIXED={
+ '01-01':'วันขึ้นปีใหม่','04-06':'วันจักรี','04-13':'วันสงกรานต์',
+ '04-14':'วันสงกรานต์','04-15':'วันสงกรานต์','05-04':'วันฉัตรมงคล',
+ '06-03':'วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา',
+ '07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',
+ '08-12':'วันแม่แห่งชาติ','10-13':'วันนวมินทรมหาราช','10-23':'วันปิยมหาราช',
+ '12-05':'วันพ่อแห่งชาติ','12-10':'วันรัฐธรรมนูญ','12-31':'วันสิ้นปี'
+};
+let holidayRemote=Object.create(null),holidayYearsMeta=Object.create(null),holidaySyncState='fallback';
+let holidaySyncInFlight=null,holidayLastRequest=0,holidayCacheReadAt=null;
+const holidayConfigured=()=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(HOLIDAY_API_URL);
+function holidayValidIso(s){
+ if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+ const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;
+}
+function holidaySafeLabel(value){return typeof value==='string'?value.replace(/[\x00-\x1F\x7F]/g,' ').replace(/\s+/g,' ').trim().slice(0,180):''}
+function holidayApplyPayload(payload){
+ if(!payload||payload.schema!=='NKTCPH_HOLIDAYS_V1'||!Array.isArray(payload.records)||
+     payload.records.length>300||!payload.years||typeof payload.years!=='object')throw Error('invalid holiday payload');
+ const nextMap=Object.create(null),nextYears=Object.create(null);
+ for(const key of Object.keys(payload.years)){
+  const m=payload.years[key];
+  if(!/^\d{4}$/.test(key)||!m||typeof m.pending!=='boolean'||!['PASS','HOLD','WAIT'].includes(m.feedStatus))continue;
+  nextYears[key]={pending:m.pending,feedStatus:m.feedStatus,dmhStatus:m.dmhStatus,
+   sourceChecked:holidayValidIso(m.sourceChecked)?m.sourceChecked:null,
+   lastSuccessAt:typeof m.lastSuccessAt==='string'&&Number.isFinite(Date.parse(m.lastSuccessAt))?m.lastSuccessAt:null};
+ }
+ if(!Object.keys(nextYears).length)throw Error('invalid holiday years');
+ for(const r of payload.records){
+  if(!r||!holidayValidIso(r.date)||!nextYears[r.date.slice(0,4)]||r.status!=='confirmed'||
+    !['government','substitute','special','override_holiday','override_workday'].includes(r.kind))continue;
+  const name=holidaySafeLabel(r.name);if(!name)continue;
+  nextMap[r.date]={name,kind:r.kind};
+ }
+ if(payload.records.length&&!Object.keys(nextMap).length)throw Error('no usable holiday records');
+ // All years from a valid API response are replaced together. A failed request
+ // does not clear the last successful snapshot. No invoice data is touched.
+ holidayRemote=nextMap;holidayYearsMeta=nextYears;
+}
+try{
+ const cached=JSON.parse(localStorage.getItem(HOLIDAY_CACHE_KEY)||'null');
+ if(cached&&cached.payload){holidayApplyPayload(cached.payload);holidayCacheReadAt=cached.receivedAt||null;holidaySyncState='cached'}
+}catch(e){}
+function holidayOfficialName(date){
+ const remote=holidayRemote[date], local=GOV_HOLIDAYS[date], special=SPECIAL_HOLIDAYS[date];
+ if(remote?.kind==='override_workday')return '';
+ if(remote?.kind==='override_holiday'||remote?.kind==='special')return remote.name;
+ if(special)return special;
+ // Preserve the established official labels (e.g. 19 July Khao Phansa),
+ // unless a confirmed record resolves a previously tentative day.
+ if(local&&!local.includes('รอยืนยัน'))return local;
+ if(remote?.name)return remote.name;
+ if(local)return local;
+ // Fixed annual holidays remain available offline on rollover from year 2571.
+ if(Number(date.slice(0,4))>=2028)return HOLIDAY_WEB_FIXED[date.slice(5)]||'';
+ return '';
+}
+function holidaySyncCaption(){
+ const cy=String(year()-543),m=holidayYearsMeta[cy];
+ const base='ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ/วันหยุดพิเศษ • ทุกวันบันทึกได้';
+ const provisional=cy==='2027'?' • ปี 2570 วันพืชมงคล/ชดเชย 20 ก.ค. ยังอาจเปลี่ยนตามประกาศ':'';
+ const coverage=m?(m.pending?' • รายการทั้งปียังรอประกาศยืนยัน':''):(cy==='2026'||cy==='2027'?'':' • ยังไม่มีข้อมูลวันหยุดครบปีนี้');
+ const checked=m?.sourceChecked?' • แหล่งตรวจล่าสุด '+m.sourceChecked:'';
+ const recent=m?.lastSuccessAt&&Date.now()-Date.parse(m.lastSuccessAt)<2*24*60*60*1000;
+ const sourceFresh=m?.sourceChecked&&Date.now()-Date.parse(m.sourceChecked+'T00:00:00+07:00')<35*24*60*60*1000;
+ const note=!holidayConfigured()?' • รอเชื่อม GAS':
+  holidaySyncState==='loading'?' • กำลังตรวจ Holiday API…':
+  holidaySyncState==='live'&&m?.feedStatus==='PASS'&&recent&&sourceFresh?' • Holiday API: เชื่อมต่อแล้ว':
+  holidaySyncState==='live'&&m?.feedStatus==='PASS'?' • Holiday API: แหล่งข้อมูลอาจยังไม่ล่าสุด':
+  holidaySyncState==='live'?' • Holiday API: รอตรวจแหล่งข้อมูล':
+  holidaySyncState==='cached'?' • ใช้ข้อมูล Holiday API ที่เก็บไว้':' • Offline: ใช้ปฏิทินสำรอง';
+ return base+note+coverage+checked+provisional;
+}
+function holidayUpdateCalendar(){if(typeof renderMonths==='function'&&$('months')&&state)renderMonths()}
+async function holidayRefresh(force=false){
+ if(!holidayConfigured())return false;
+ if(holidaySyncInFlight)return holidaySyncInFlight;
+ if(!force&&Date.now()-holidayLastRequest<HOLIDAY_SYNC_INTERVAL)return holidaySyncState==='live';
+ holidayLastRequest=Date.now();
+ holidaySyncInFlight=(async()=>{
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),8000);
+  holidaySyncState='loading';holidayUpdateCalendar();
+  try{
+   const res=await fetch(HOLIDAY_API_URL,{method:'GET',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',signal:controller.signal});
+   if(!res.ok)throw Error('HTTP '+res.status);
+   const payload=await res.json();
+   holidayApplyPayload(payload);
+   holidayCacheReadAt=new Date().toISOString();
+   try{localStorage.setItem(HOLIDAY_CACHE_KEY,JSON.stringify({receivedAt:holidayCacheReadAt,payload}))}catch(e){}
+   holidaySyncState='live';return true;
+  }catch(e){
+   holidaySyncState=holidayCacheReadAt?'cached':'fallback';return false;
+  }finally{clearTimeout(timeout);holidayUpdateCalendar()}
+ })();
+ try{return await holidaySyncInFlight}finally{holidaySyncInFlight=null}
+}
+function holidayStartSync(){
+ if(!holidayConfigured())return;
+ holidayRefresh(true);
+ setInterval(()=>{if(!document.hidden)holidayRefresh()},HOLIDAY_SYNC_INTERVAL);
+ window.addEventListener('focus',()=>holidayRefresh());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)holidayRefresh()});
+}
+
+const holidayReason=date=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '';const dt=new Date(date+'T12:00:00');if(!Number.isFinite(dt.getTime()))return '';const dow=dt.getDay();return holidayOfficialName(date)||(dow===0?'วันอาทิตย์':dow===6?'วันเสาร์':'')};
 const isHoliday=date=>!!holidayReason(date);
-const isOfficialHoliday=date=>Object.prototype.hasOwnProperty.call(GOV_HOLIDAYS,date);
-const isSpecialHoliday=date=>Object.prototype.hasOwnProperty.call(SPECIAL_HOLIDAYS,date);
+const isOfficialHoliday=date=>!!holidayOfficialName(date);
+const isSpecialHoliday=date=>holidayRemote[date]?.kind==='override_workday'?false:!!SPECIAL_HOLIDAYS[date]||['special','override_holiday'].includes(holidayRemote[date]?.kind);
 const isWeekend=date=>{const d=new Date(date+'T12:00:00').getDay();return d===0||d===6};
 const previousWorkday=date=>{const dt=new Date(date+'T12:00:00');for(let i=0;i<370;i++){dt.setDate(dt.getDate()-1);const d=`${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;if(!isHoliday(d))return d}return null};
 const year=()=>Number(selected.slice(0,4))+543,month=()=>Number(selected.slice(5,7))-1;
@@ -1408,7 +1546,7 @@ function renderMonths(){
    box.appendChild(grid);el.appendChild(box);
   }
  }
- $('holiday-caveat').textContent=year()===2569?'ชมพู = เสาร์–อาทิตย์ • แดง = วันหยุดราชการ พ.ศ. 2569 และวันหยุดพิเศษที่ระบบกำหนด • ทุกวันบันทึกได้':'ชมพู = เสาร์–อาทิตย์ • วันหยุดราชการปีนี้ยังไม่ยืนยัน • ทุกวันบันทึกได้';$('annual-cash').textContent=money(ac);$('annual-transfer').textContent=money(at);$('annual-total').textContent=money(ac+at);
+ $('holiday-caveat').textContent=holidaySyncCaption();$('annual-cash').textContent=money(ac);$('annual-transfer').textContent=money(at);$('annual-total').textContent=money(ac+at);
 }
 $('date').onchange=e=>select(e.target.value);$('year').onchange=e=>{const y=Number(e.target.value);if(!Number.isInteger(y)||y<2400||y>2900){e.target.value=year();return}const max=new Date(y-543,month()+1,0).getDate();select(`${y-543}-${pad(month()+1)}-${pad(Math.min(Number(selected.slice(8)),max))}`)};
 for(const [id,diff] of [['prev-year',-1],['next-year',1]])$(id).onclick=()=>{const y=year()+diff;if(y<2400||y>2900)return;const max=new Date(y-543,month()+1,0).getDate();select(`${y-543}-${pad(month()+1)}-${pad(Math.min(Number(selected.slice(8)),max))}`)};
@@ -1442,9 +1580,12 @@ function ask(title,message,action){
 $('cancel-confirm').onclick=()=>{$('confirm-modal').classList.remove('show');confirmed=null};
 $('accept-confirm').onclick=()=>{const action=confirmed;confirmed=null;$('confirm-modal').classList.remove('show');if(action)action()};
 // คัดลอกเล่มที่ รายการ และสัดส่วนช่องรายการจากวันทำการก่อนหน้า (ไม่คัดลอกเลขที่ใบเสร็จรับเงินหรือยอดเงิน)
-$('copy-previous').onclick=()=>{
+$('copy-previous').onclick=async()=>{
  if(lock())return;
  const targetDay=selected;
+ // Wait for the current holiday refresh (max 8 sec), then use the last good cache if needed.
+ if(holidayConfigured())await holidayRefresh();
+ if(lock()||selected!==targetDay)return;
  const prev=previousWorkday(targetDay);
  const source=prev && store[prev];
  const sourceRatio=Number(source?.descriptionLeft);
@@ -1674,6 +1815,8 @@ function enableVerticalEnter(tableId, addButtonId){
 }
 enableVerticalEnter('rows','add');
 enableVerticalEnter('transfer-rows','add-transfer');
+// Only refresh the holiday calendar; invoice records remain untouched.
+holidayStartSync();
 
 // ตรวจรอบล็อก 17:00 น. ต่อเนื่อง; สถานะปลดล็อกถูกบันทึกแยกตามวันที่
 let lastLockState=lock();
